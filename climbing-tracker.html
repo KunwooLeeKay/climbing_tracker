@@ -391,6 +391,100 @@
   }
   .add-grade-btn:hover { border-color: var(--ink); background: var(--bg); }
   .add-grade-btn:focus-visible { outline: 2px solid var(--brand); outline-offset: 1px; }
+
+  /* ---- Monthly test ---- */
+  .month-card { background: var(--card); border: 1px solid var(--card-border); border-radius: var(--r-lg); padding: 16px 18px; }
+  .month-card.due { border-color: var(--brand); }
+  .mc-kick { font-size: 10.5px; letter-spacing: .1em; text-transform: uppercase; color: var(--brand); font-weight: 700; }
+  .mc-title { font-size: 15px; font-weight: 700; margin-top: 4px; letter-spacing: -0.01em; }
+  .mc-focus { font-size: 18px; font-weight: 700; letter-spacing: -0.01em; }
+  .mc-goal { font-size: 12.5px; margin-top: 3px; }
+  .mc-why { font-size: 12px; color: var(--muted); margin-top: 6px; line-height: 1.5; }
+  .mc-stats { font-family: var(--mono); font-size: 11.5px; color: var(--muted); margin-top: 10px; }
+  .mc-also { font-size: 11.5px; color: var(--faint); margin-top: 5px; }
+  .mc-actions { display: flex; gap: 8px; margin-top: 12px; align-items: center; }
+  .mc-actions .btn-primary { width: auto; padding: 10px 16px; margin-top: 0; font-size: 13px; }
+  .note { background: var(--bg); border-radius: var(--r-sm); padding: 10px 12px; font-size: 12px; line-height: 1.5; color: var(--muted); margin-bottom: 16px; }
+  .note.warn { background: var(--warn-bg); color: var(--warn-ink); }
+  .live { font-size: 11.5px; margin-top: 5px; font-family: var(--mono); color: var(--muted); }
+  .live.ok { color: var(--ok-ink); } .live.warn { color: var(--warn-ink); } .live.bad { color: var(--bad-ink); }
+  .suggest { background: var(--bg); border-radius: var(--r-sm); padding: 12px; margin-bottom: 16px; }
+  .focus-list { margin: 4px 0 0 18px; font-size: 12px; color: var(--muted); line-height: 1.5; }
+  .focus-list li { margin-bottom: 4px; }
+  .focus-list strong { color: var(--ink); }
+
+  /* ---- Plan + explanations ---- */
+  .explain { margin: 0 0 8px; }
+  .explain summary { font-size: 11.5px; color: var(--brand); cursor: pointer; font-weight: 600; list-style: none; display: inline-block; }
+  .explain summary::-webkit-details-marker { display: none; }
+  .explain summary::before { content: "+ "; }
+  .explain[open] summary::before { content: "\2212  "; }
+  .explain > div { font-size: 12px; color: var(--muted); line-height: 1.55; background: var(--bg); border-radius: var(--r-sm); padding: 10px 12px; margin-top: 6px; }
+  .explain.session-how { margin-bottom: 16px; }
+  .explain p, .gb p { margin-bottom: 8px; }
+  .explain ol, .explain ul, .gb ol, .gb ul { margin: 0 0 8px 18px; }
+  .explain li, .gb li { margin-bottom: 5px; }
+  .explain b, .gb b { color: var(--ink); }
+  .guide { background: var(--card); border: 1px solid var(--card-border); border-radius: var(--r-md); margin-bottom: 7px; }
+  .guide summary { padding: 13px 14px; cursor: pointer; list-style: none; display: flex; justify-content: space-between; align-items: baseline; gap: 10px; font-size: 13px; font-weight: 700; }
+  .guide summary::-webkit-details-marker { display: none; }
+  .guide summary:focus-visible { outline: 2px solid var(--brand); outline-offset: 1px; border-radius: var(--r-md); }
+  .g-when { font-size: 11px; font-weight: 500; color: var(--faint); font-family: var(--mono); text-align: right; }
+  .gb { padding: 0 14px 12px; font-size: 12.5px; color: var(--muted); line-height: 1.6; }
+  .wk { border: 1px solid var(--card-border); border-radius: var(--r-md); background: var(--card); }
+  .wk-row { display: flex; align-items: center; gap: 10px; padding: 11px 14px; border-bottom: 1px solid var(--card-border); }
+  .wk-row:last-child { border-bottom: none; }
+  .wk-dot { width: 8px; height: 8px; border-radius: 50%; flex: none; }
+  .wk-day { font-family: var(--mono); font-size: 11.5px; color: var(--muted); width: 58px; flex: none; }
+  .wk-name { flex: 1; font-size: 13px; font-weight: 700; min-width: 0; }
+  .wk-type { display: block; font-size: 11.5px; font-weight: 400; color: var(--muted); margin-top: 1px; }
+  .wk-status { font-size: 11px; font-weight: 700; padding: 4px 10px; border-radius: 999px; flex: none; font-family: inherit; }
+  .wk-status.ok { background: var(--ok-bg); color: var(--ok-ink); }
+  .wk-status.todo { background: transparent; border: 1px solid var(--line); color: var(--muted); cursor: pointer; }
+  .wk-status.todo:hover { border-color: var(--ink); color: var(--ink); }
+
+  /* ---- Plan-driven home ---- */
+  .today-card { background: var(--card); border: 1px solid var(--ink); border-radius: var(--r-lg); padding: 16px 18px; }
+  .today-card.rest { border-color: var(--card-border); }
+  .td-items { margin-top: 12px; display: grid; gap: 6px; }
+  .td-item { display: flex; align-items: center; gap: 10px; padding: 9px 11px; border: 1px solid var(--card-border); border-radius: var(--r-md); }
+  .td-name { flex: 1; font-size: 13px; font-weight: 700; }
+  .td-opt { font-size: 10px; font-weight: 600; color: var(--faint); text-transform: uppercase; letter-spacing: .06em; margin-left: 4px; }
+  .td-log { font-size: 11.5px; font-weight: 700; padding: 6px 13px; border-radius: var(--r-sm); border: none; background: var(--cta); color: var(--cta-ink); cursor: pointer; font-family: inherit; }
+  .td-log:hover { background: var(--cta-hover); }
+  .td-how, .wk-link { font-size: 11px; font-weight: 600; padding: 5px 10px; border-radius: var(--r-sm); border: 1px solid var(--line); background: transparent; color: var(--muted); cursor: pointer; font-family: inherit; }
+  .td-how:hover, .wk-link:hover { border-color: var(--ink); color: var(--ink); }
+  .wk-links { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 6px; }
+  .wk-row.is-today { background: var(--bg); }
+  .week-strip { display: grid; grid-template-columns: repeat(7, 1fr); gap: 5px; }
+  .ws-cell { display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 8px 2px 9px; border: 1px solid var(--card-border); border-radius: var(--r-sm); background: var(--card); cursor: pointer; font-family: inherit; color: var(--ink); }
+  .ws-cell.is-today { border-color: var(--ink); box-shadow: 0 0 0 1px var(--ink) inset; }
+  .ws-dow { font-family: var(--mono); font-size: 10px; color: var(--muted); font-weight: 700; }
+  .ws-lbl { font-size: 10px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
+  .ws-mark { width: 8px; height: 8px; border-radius: 50%; background: var(--heat-0); }
+  .ws-cell.st-rest, .ws-cell.st-planned-rest { background: transparent; border-style: dashed; }
+  .ws-cell.st-rest .ws-lbl, .ws-cell.st-planned-rest .ws-lbl { color: var(--faint); font-weight: 600; }
+  .ws-cell.st-rest .ws-mark, .ws-cell.st-planned-rest .ws-mark { background: transparent; }
+  .st-done .ws-mark, .ws-legend .st-done { background: var(--ok-ink); }
+  .st-extra .ws-mark { background: var(--ok-ink); }
+  .st-partial .ws-mark, .ws-legend .st-partial { background: var(--warn-ink); }
+  .st-missed .ws-mark, .ws-legend .st-missed { background: var(--bad-ink); }
+  .st-skipped .ws-mark { background: var(--faint); }
+  .st-planned .ws-mark, .st-today .ws-mark, .ws-legend .st-planned { background: transparent; border: 1.5px solid var(--faint); box-sizing: border-box; }
+  .ws-legend { display: flex; gap: 12px; justify-content: flex-end; margin-top: 7px; font-size: 10px; color: var(--faint); }
+  .ws-legend span { display: flex; align-items: center; gap: 4px; }
+  .ws-legend i { width: 7px; height: 7px; border-radius: 50%; display: block; }
+  .wk-status.st-done, .wk-status.st-extra { background: var(--ok-bg); color: var(--ok-ink); }
+  .wk-status.st-partial { background: var(--warn-bg); color: var(--warn-ink); }
+  .wk-status.st-missed { background: var(--bad-bg); color: var(--bad-ink); }
+  .wk-status.st-rest, .wk-status.st-planned-rest, .wk-status.st-skipped { color: var(--faint); }
+  .wk-status.st-today, .wk-status.st-planned { border: 1px solid var(--line); color: var(--muted); }
+
+  .plan-lede { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 12px; color: var(--muted); margin: -6px 0 18px; }
+  .plan-lede strong { color: var(--ink); font-weight: 700; }
+  .adh-track { position: relative; height: 14px; border-radius: 2px; background: var(--heat-0); overflow: hidden; display: flex; }
+  .adh-bar { height: 100%; background: var(--ok-ink); }
+  .adh-part { height: 100%; background: var(--warn-ink); opacity: .7; }
 </style>
 </head>
 <body>
@@ -416,13 +510,15 @@
   </header>
 
   <div class="tabs" role="tablist">
-    <button type="button" class="tab on" data-v="home">Home</button>
+    <button type="button" class="tab on" data-v="home">Today</button>
+    <button type="button" class="tab" data-v="plan">Plan</button>
     <button type="button" class="tab" data-v="calendar">Calendar</button>
     <button type="button" class="tab" data-v="progress">Progress</button>
   </div>
 
   <main>
     <div id="view-home"></div>
+    <div id="view-plan" style="display:none"></div>
     <div id="view-calendar" style="display:none"></div>
     <div id="view-progress" style="display:none"></div>
   </main>
@@ -464,9 +560,18 @@
     Hangboard:  { label:"Hangboard",      color:"#1F6C9F", bg:"#E1F3FE" },
     SubMax:     { label:"Sub-Max Daily",  color:"#1F7A6C", bg:"#E1F3EF" },
     Weight:     { label:"Weight Session", color:"#956400", bg:"#FBF3DB" },
-    Route:      { label:"Route",          color:"#9F2F2D", bg:"#FDEBEC" }
+    Route:      { label:"Route",          color:"#9F2F2D", bg:"#FDEBEC" },
+    Test:       { label:"Monthly Test",   color:"#7B2D3B", bg:"#F6E9EC" }
   };
-  var TYPE_ORDER = ["Commercial","Kilter","Hangboard","SubMax","Weight","Route"];
+  var TYPE_ORDER = ["Commercial","Kilter","Hangboard","SubMax","Weight","Route","Test"];
+
+  /* Monthly test benchmarks (Lattice data, V5 male): max hang on a 20mm edge in
+     half crimp averages ~132% bodyweight, ~114% is one SD below; 2-rep max
+     pull-up averages ~133%. Benchmarks describe a group, they don't gate a grade. */
+  var BENCH = { hangAvg:132, hangLow:114, pullAvg:133 };
+  var FOCUS_OPTIONS = [["Fingers","Finger strength"],["Board","Board power"],["Pulling","Pulling strength"],["Volume","Volume"],["Flex","Flexibility"]];
+  var FLEX_LEVELS = [["Poor","Poor"],["OK","OK"],["Good","Good"]];
+  var TEST_DISMISS_KEY = "climbing-tracker-test-dismissed";
 
   var BANDS = ["V2–V4","V4–V6","V6–V8"];
 
@@ -664,6 +769,523 @@
     return h.length ? h[h.length-1] : null;
   }
 
+  /* ---------------- Monthly test ----------------
+     A Lattice-style physical test once a month: max hang (20mm half crimp),
+     60% repeaters, optional 2-rep max pull-up, and flexibility. The results
+     rank what to prioritise, and the chosen focus shows on Home all month. */
+  function numOrNull(v, isInt){
+    if(v===undefined) return undefined;
+    if(v==="") return null;
+    var n = isInt ? parseInt(v,10) : parseFloat(v);
+    return isNaN(n) ? null : n;
+  }
+  function pctBW(bw, added){
+    if(bw==null || !(bw>0) || added==null || isNaN(added)) return null;
+    return (bw+added)/bw*100;
+  }
+  function signed(n){ return (n>=0?"+":"")+r1(n); }
+  function monthKey(ds){ return String(ds).slice(0,7); }
+  function monthName(ds){ return dateFromStr(ds).toLocaleDateString(undefined,{month:"long",timeZone:"UTC"}); }
+  function testsSorted(){
+    return sessions.filter(function(s){ return s.type==="Test"; })
+      .sort(function(a,b){ return a.date<b.date?-1:(a.date>b.date?1:(a.id||0)-(b.id||0)); });
+  }
+  function testThisMonth(){
+    var mk = monthKey(todayStr());
+    return lastOfType("Test", function(s){ return monthKey(s.date)===mk; });
+  }
+  /* most recent earlier test that has a max hang, for month-on-month change */
+  function prevHangTest(t){
+    var prev = null;
+    testsSorted().forEach(function(s){
+      if(s.id===t.id || pctBW(s.bodyweight, s.maxHang)==null) return;
+      if(s.date<t.date || (s.date===t.date && (s.id||0)<(t.id||0))) prev = s;
+    });
+    return prev;
+  }
+  function hangBand(p){
+    if(p==null) return null;
+    if(p<BENCH.hangLow) return { cls:"bad",  txt:"below 114% (one SD under the V5 average)" };
+    if(p<BENCH.hangAvg) return { cls:"warn", txt:"below the V5 average of 132%" };
+    return { cls:"ok", txt:"at or above the V5 average of 132%" };
+  }
+  function focusLabel(k){
+    for(var i=0;i<FOCUS_OPTIONS.length;i++) if(FOCUS_OPTIONS[i][0]===k) return FOCUS_OPTIONS[i][1];
+    return k || "—";
+  }
+  /* relevance x gap, simplified for a V5-6 boulderer: weakest relevant attribute first */
+  function focusPlan(t){
+    var items = [];
+    function add(k, why){
+      for(var i=0;i<items.length;i++) if(items[i].key===k) return;
+      items.push({ key:k, why:why });
+    }
+    var hp = pctBW(t.bodyweight, t.maxHang), pp = pctBW(t.bodyweight, t.pull2rm);
+    if(t.fingerOk===false)
+      add("Volume", "Finger wasn’t pain-free, so no max test. Keep finger work submaximal, build volume on easier climbing, and retest once it settles.");
+    if(hp!=null && hp<BENCH.hangLow)
+      add("Fingers", "Max hang "+r1(hp)+"% is under 114%, where finger strength likely limits V5 and up. This is the biggest lever.");
+    else if(hp!=null && hp<BENCH.hangAvg)
+      add("Fingers", "Max hang "+r1(hp)+"% is under the V5 average of 132%. Gains here should transfer quickly.");
+    if(t.forwardBend==="Poor" || t.pancake==="Poor")
+      add("Flex", "Flexibility rated poor. More range means more movement options and less reliance on finger strength.");
+    if(pp!=null && pp<BENCH.pullAvg)
+      add("Pulling", "2-rep max pull-up "+r1(pp)+"% is under the V5 average of 133%.");
+    if(hp!=null && hp>=BENCH.hangAvg)
+      add("Board", "Fingers are at or above the V5 average ("+r1(hp)+"%). Shift time toward board power and specific grips, and hangboard just to maintain.");
+    if(items.length && items.length<3)
+      add("Volume", "Keep commercial-gym volume growing week to week.");
+    return items;
+  }
+  function suggestHtml(t){
+    var plan = focusPlan(t);
+    if(!plan.length) return '<div class="hint" style="margin:0">Enter your results to get a suggested focus.</div>';
+    return '<label class="lbl" style="margin-bottom:2px">Suggested priorities</label>'+
+      '<ol class="focus-list">'+plan.map(function(p){
+        return '<li><strong>'+esc(focusLabel(p.key))+'.</strong> '+esc(p.why)+'</li>';
+      }).join("")+'</ol>';
+  }
+  function segHtml(id, options, current){
+    return '<div class="seg" id="'+id+'">'+options.map(function(o){
+      return '<button type="button" data-v="'+o[0]+'" class="'+(current===o[0]?"sel":"")+'">'+o[1]+'</button>';
+    }).join("")+'</div>';
+  }
+  function testFieldsHtml(){
+    var lt = lastOfType("Test", function(s){ return s.bodyweight!=null && s.id!==form.id; });
+    if(form.bodyweight==null && lt) form.bodyweight = lt.bodyweight;
+    var ok = form.fingerOk!==false;
+    var html =
+      '<div class="note">Tap “What is this?” under any test for how to do it. Rested day, full RAMP warm-up first. Build up the max hang with big jumps while it feels easy, then 1 kg steps, resting 3+ minutes near your max. '+
+      'A hang fails the moment your index finger opens out of the half crimp. Test hangs are 7 s, not the 5 s of your training sessions.</div>'+
+      '<div class="field"><label class="lbl">Finger check</label>'+explain("finger")+
+      segHtml("f-fingerok", [["yes","Pain-free today"],["no","Not today"]], form.fingerOk===false?"no":(form.fingerOk===true?"yes":null))+
+      '</div>'+
+      (ok ? "" : '<div class="note warn">Skip the max hang and repeaters. Test once the finger has been quiet for a while. You can still log flexibility and pull-ups and set the month’s goal.</div>')+
+      '<div class="field"><label class="lbl">Bodyweight (kg)</label>'+explain("bw")+
+      '<input type="number" step="0.1" min="0" id="f-bw" placeholder="e.g. 68" value="'+(form.bodyweight!=null?esc(form.bodyweight):"")+'"></div>';
+    if(ok){
+      html +=
+        '<div class="field"><label class="lbl">Max hang: 20 mm edge, half crimp (kg added, negative if assisted)</label>'+explain("maxhang")+
+        '<input type="number" step="0.5" id="f-maxhang" placeholder="heaviest clean hang, e.g. 15" value="'+(form.maxHang!=null?esc(form.maxHang):"")+'">'+
+        '<div class="live" id="hang-pct"></div></div>'+
+        '<div class="field"><label class="lbl">60% repeaters: time to failure (seconds, optional)</label>'+explain("rep60")+
+        '<input type="number" step="1" min="0" id="f-rep60" placeholder="e.g. 140" value="'+(form.rep60!=null?esc(form.rep60):"")+'">'+
+        '<div class="hint" id="rep-load">Enter bodyweight and max hang to get the 60% load.</div></div>';
+    }
+    html +=
+      '<div class="field"><label class="lbl">2-rep max pull-up (kg added, optional)</label>'+explain("pull2rm")+
+      '<input type="number" step="0.5" id="f-pull2rm" placeholder="e.g. 25" value="'+(form.pull2rm!=null?esc(form.pull2rm):"")+'">'+
+      '<div class="live" id="pull-pct"></div></div>'+
+      '<div class="field"><label class="lbl">Forward bend (posterior chain)</label>'+explain("fwd")+segHtml("f-fwd", FLEX_LEVELS, form.forwardBend)+'</div>'+
+      '<div class="field"><label class="lbl">Pancake (hips, wide feet)</label>'+explain("pancake")+segHtml("f-pancake", FLEX_LEVELS, form.pancake)+'</div>'+
+      '<div class="field"><label class="lbl">Goal for this month (optional)</label>'+
+      '<input type="text" id="f-goal" placeholder="e.g. send two V6s, hang +18 kg" value="'+(form.goal?esc(form.goal):"")+'"></div>'+
+      '<div class="suggest" id="focus-suggest">'+suggestHtml(form)+'</div>'+
+      '<div class="field"><label class="lbl">This month’s focus</label>'+
+      segHtml("f-focus", FOCUS_OPTIONS, form.focus)+
+      '<div class="hint">Leave unselected to use the top suggestion.</div></div>';
+    return html;
+  }
+  /* live readouts while typing, without re-rendering the sheet */
+  function updateTestLive(root){
+    syncForm(root);
+    var hp = pctBW(form.bodyweight, form.maxHang), band = hangBand(hp);
+    var hEl = root.querySelector("#hang-pct");
+    if(hEl){
+      hEl.className = "live"+(band?" "+band.cls:"");
+      hEl.textContent = hp!=null ? r1(hp)+"% of bodyweight, "+band.txt : "";
+    }
+    var rEl = root.querySelector("#rep-load");
+    if(rEl){
+      if(hp!=null){
+        var load = 0.6*(form.bodyweight+form.maxHang), onBelt = load-form.bodyweight;
+        rEl.textContent = "Hang "+r1(load)+" kg total ("+signed(onBelt)+" kg on the belt, negative means assisted). 7 s on, 3 s off until failure; log the total time.";
+      } else {
+        rEl.textContent = "Enter bodyweight and max hang to get the 60% load.";
+      }
+    }
+    var pp = pctBW(form.bodyweight, form.pull2rm);
+    var pEl = root.querySelector("#pull-pct");
+    if(pEl){
+      pEl.className = "live"+(pp==null?"":(pp<BENCH.pullAvg?" warn":" ok"));
+      pEl.textContent = pp!=null ? r1(pp)+"% of bodyweight (V5 average about 133%)" : "";
+    }
+    var sEl = root.querySelector("#focus-suggest");
+    if(sEl) sEl.innerHTML = suggestHtml(form);
+  }
+
+  function monthCardHtml(){
+    var today = todayStr(), mk = monthKey(today), mname = monthName(today);
+    var t = testThisMonth();
+    if(t){
+      var plan = focusPlan(t);
+      var mine = plan.filter(function(p){ return p.key===t.focus; })[0];
+      var others = plan.filter(function(p){ return p.key!==t.focus; }).slice(0,2);
+      var hp = pctBW(t.bodyweight, t.maxHang), pp = pctBW(t.bodyweight, t.pull2rm);
+      var prev = prevHangTest(t), pprev = prev ? pctBW(prev.bodyweight, prev.maxHang) : null;
+      var stats = [];
+      if(hp!=null) stats.push("hang "+r1(hp)+"%"+(pprev!=null?" ("+signed(hp-pprev)+" vs "+monthName(prev.date).slice(0,3)+")":""));
+      if(t.rep60!=null) stats.push("60% "+t.rep60+"s");
+      if(pp!=null) stats.push("pull "+r1(pp)+"%");
+      if(t.fingerOk===false) stats.push("finger not tested");
+      return '<div class="sec">'+
+        '<div class="sec-head"><span class="sec-title">'+esc(mname)+' focus</span>'+
+        '<span class="sec-note">tested '+fmtDate(t.date)+'</span></div>'+
+        '<div class="month-card">'+
+          '<div class="mc-focus">'+esc(focusLabel(t.focus))+'</div>'+
+          (t.goal?'<div class="mc-goal">Goal: '+esc(t.goal)+'</div>':'')+
+          (mine?'<div class="mc-why">'+esc(mine.why)+'</div>':'')+
+          (stats.length?'<div class="mc-stats">'+stats.join(" · ")+'</div>':'')+
+          (others.length?'<div class="mc-also">Also: '+others.map(function(p){ return esc(focusLabel(p.key)); }).join(", ")+'</div>':'')+
+          '<div class="mc-actions"><button type="button" class="del" id="mc-plan">How to train this</button><button type="button" class="del" id="mc-edit" data-id="'+t.id+'">Edit test</button></div>'+
+        '</div></div>';
+    }
+    var dismissed = null;
+    try { dismissed = localStorage.getItem(TEST_DISMISS_KEY); } catch(e){}
+    if(dismissed===mk) return "";
+    var day = parseInt(today.slice(8),10);
+    return '<div class="sec"><div class="month-card due">'+
+      '<div class="mc-kick">Monthly test · '+esc(mname)+'</div>'+
+      '<div class="mc-title">'+(day<=7?"New month. Test on the first Wednesday, in place of max hangs.":"No test logged this month yet.")+'</div>'+
+      '<div class="mc-why">Max hang (20 mm half crimp), 60% repeaters, pull-up and flexibility. Planned for the first Wednesday of the month, in place of max hangs. The results set this month’s focus.</div>'+
+      '<div class="mc-actions"><button type="button" class="btn-primary" id="mc-start">Start test</button>'+
+      '<button type="button" class="del" id="mc-skip">Not this month</button></div>'+
+    '</div></div>';
+  }
+  function bindMonthCard(el){
+    var st = el.querySelector("#mc-start");
+    if(st) st.onclick = function(){ openModal({ date:todayStr(), type:"Test" }); };
+    var sk = el.querySelector("#mc-skip");
+    if(sk) sk.onclick = function(){
+      try { localStorage.setItem(TEST_DISMISS_KEY, monthKey(todayStr())); } catch(e){}
+      renderHome();
+    };
+    var pl = el.querySelector("#mc-plan");
+    if(pl) pl.onclick = function(){ switchView("plan"); };
+    var ed = el.querySelector("#mc-edit");
+    if(ed) ed.onclick = function(){
+      var rec = sessions.filter(function(x){ return String(x.id)===ed.dataset.id; })[0];
+      if(rec) openModal(rec);
+    };
+  }
+
+  /* ---------------- Training guides (content) ---------------- */
+  var GUIDES = {"warmup": {"title": "Warm-up", "when": "Every session, 15 to 25 min", "body": "<p>Progressive, from legs to fingers. The warm-up sets the ceiling for the whole session. Build a routine you enjoy and stick to it.</p><ol><li><b>Legs, full range, slowly into end range</b> (about 6 reps each): elevated split squat (front foot raised, lunge into a rock-over position), Cossack squat (side to side), then a wide squat held 20 to 30 s with elbows pushing the knees open. Most climbers skip the lower body; heel hooks need warm hamstrings.</li><li><b>Push, then pull, shoulder blades first:</b> 6 to 10 scapular push-ups on an incline, then push-ups. 6 to 10 scapular shrugs on the bar, then pull-ups.</li><li><b>Static hips</b> if you’re tight: pancake, frog, pigeon, about 30 s each.</li><li><b>Fingers:</b> 20 mm edge, feet on the floor, gradually more weight, then a few full hangs of 5 to 10 s.</li><li><b>Before Monday and Saturday:</b> one hand at a time, feet down, pull on the edge at 80 to 90% effort for up to 3 s. A few reps each hand. Bodyweight hangs alone won’t recruit enough for limit climbing.</li><li><b>Easy climbs with three focuses:</b> skill first (hips and feet, don’t waste this time), then range (high steps, bridging, lowering into positions on down-climbs), then snap (bigger moves and dynos on big holds).</li></ol>"}, "board": {"title": "Limit session", "when": "Monday, Kilter board", "body": "<p>Moves at your limit are where most progress happens: you can’t muscle through, so you have to climb them well. Think 2 to 3 rep max work in the gym.</p><ol><li>Full warm-up including the one-hand pulls, then 5 to 6 easy board problems.</li><li>Pick <b>1 or 2 problems that look too hard</b>. Most people pick too easy.</li><li><b>About 20 minutes each, on a timer.</b> Work single moves, use easier ways to reach the top sections, hold positions.</li><li><b>Rest 2 to 5 min between attempts</b>, timed, so every attempt is maximal. Brush holds, let skin cool.</li><li>Set mini goals (link two moves) and raise them once you hit them.</li><li>Stop when power drops. About 40 minutes of real trying is plenty.</li></ol><p>Expect multi-session projects. Log the problem and your best link: rising success on a move week to week is your progress check. Practise trying hard: give “impossible” moves everything.</p>"}, "maxhang": {"title": "Max hangs", "when": "Wednesday, before the gym", "body": "<p>Builds maximum finger strength, the best single predictor of bouldering grade. Fresh fingers only.</p><ul><li><b>Edge and grip:</b> 20 mm, four-finger half crimp, two arms. No full crimp on the fingerboard.</li><li><b>Work:</b> 10 s hang, 2 to 3 min rest (longer is fine), about 6 working sets at the same load.</li><li><b>Effort:</b> 8 to 9 out of 10. Finish each hang with good form and a little left. Never fail.</li><li><b>Build up first:</b> 4 to 6 easier hangs, from feet on the floor up to your working load.</li><li><b>Form:</b> arms straight or slightly bent. Shoulders engaged at a midpoint, not shrugged up to your ears and not pulled fully down. Abs and glutes tight.</li></ul><p><b>Progress:</b> log the load every session. Add only small increments (1 to 2.5 kg) after a week where every set was clean. Plateaus are normal; tendons adapt much slower than muscle.</p><p>Fewer sets is fine if you’re fatiguing. Rest 10 to 15 min before climbing, and keep the climbing after it moderate.</p>"}, "volume": {"title": "Volume + technique", "when": "Wednesday, after max hangs", "body": "<p><b>Volume is how much you climb; intensity is how hard.</b> Volume is mostly what separates a V5 climber from a V10. Stay below your limit after the hangs.</p><p><b>Mileage</b> on easier grades, or <b>5x3 intervals</b>: 5 boulders, each climbed 3 times, 2.5 min rest between reps, 5 min between boulders, climbing each one better every time. Grow total climbs a little each week.</p><p><b>Pick one or two drills a week:</b></p><ul><li><b>Hip drive:</b> lean out, then drive in and catch the hold when your hips are closest to the wall. Drill: let go with both hands to the next hold.</li><li><b>Exhale on the catch:</b> breathe in before the move, breathe out sharply as you hit the hold to lock in core tension.</li><li><b>Elbows down:</b> shoulder blades down, elbows in, lats on, especially on pinches and compression.</li><li><b>Twisting:</b> hips to the wall, arms straight. Force it on easy climbs.</li><li><b>Heel hooks:</b> point the toe, pull the hip toward the heel. Put them everywhere on easy climbs.</li><li><b>Eliminates and limitations:</b> remove holds, or climb using one leg only.</li><li><b>Repeats:</b> re-climb past hard boulders until they feel easy. Don’t walk away from a sloppy send.</li><li><b>Weak styles:</b> slabs, or whatever you avoid. Think about one thing per attempt.</li></ul>"}, "project": {"title": "Projecting", "when": "Saturday, commercial gym", "body": "<p>Hard climbing on different terrain from the board, five days later.</p><ol><li>Full warm-up including the one-hand pulls and progressive easy climbs.</li><li>Pick 1 or 2 hard boulders. <b>20-minute timer</b> on each, focused, not 28 minutes of chatting.</li><li>Don’t always start from the bottom. Progress on the top moves fuels the hard lower ones.</li><li>Rest well between attempts. Commit to one beta per attempt and try harder before changing it.</li><li>Then easier climbing or a weak style, if you have energy left.</li></ol><p><b>Every few weeks, the comp format instead:</b> 3 hard boulders, 20 minutes working each (1 hour). Then go back and get only 3 attempts on each, within 5 minutes. Not sending is fine; it trains executing under pressure.</p><p>If Monday’s board session felt flat, make Saturday more volume and less projecting.</p>"}, "technique": {"title": "Movement concepts", "when": "Read once, apply always", "body": "<ol><li><b>Direction of pull:</b> pull perpendicular to the best part of the hold, hips toward the wall. This explains laybacks, undercuts (feet high) and gastons (elbow out).</li><li><b>Momentum from the hips:</b> time the move to the dead point, the weightless top of the movement, instead of locking off.</li><li><b>Anticipate the end position:</b> place feet and heels for where you’ll finish. On foot swaps, leave room for the incoming foot.</li><li><b>Triangle base:</b> with one foothold, smear or flag the other foot toward the next hold. Move your feet early so your hands stay inside the base.</li></ol><p><b>Habits:</b> read the holds’ direction from the ground. Don’t shuffle your hands on holds; chalk marks show the good bits. Change speed within a climb: fast through easy or draining sections, precise on technical ones. Vary your grip types.</p>"}, "strength": {"title": "Strength + core", "when": "Thursday, or after Saturday", "body": "<ul><li><b>Weighted pull-ups:</b> 3 to 4 sets of 6 to 8 at about 80% of max, 1 to 2 reps in reserve.</li><li><b>Antagonists:</b> push-ups or shoulder press, plus rotator cuff external rotations.</li><li><b>Core, pick one block:</b><br>Floor: leg tucks, Copenhagen plank, back arch, 8 to 12 reps, 2 to 3 sets.<br>Rings or TRX: prone and supine “I”, 3 to 5 reps, 3 to 4 sets.<br>Bar: hanging knee tucks, L-sit 5 to 15 s, lever tucks 5 to 10 reps, 2 to 3 sets.<br>Stop a set when your form fades.</li></ul><p>A stronger core puts more weight on your feet and less on your fingers. The V5 average 2-rep max pull-up is about 133% of bodyweight.</p>"}, "flex": {"title": "Tempo stretching", "when": "Thursday or after Saturday, 1 to 2 times a week", "body": "<p>Probably the most underrated plateau-breaker: more range means more movement options and less need for finger strength.</p><p><b>Tempo 3-2-2-1:</b> 3 s lowering slowly into the stretch, 2 s holding at end range, 2 s back up, 1 s at the top. The slow lowering and the hold are what build range.</p><ul><li><b>Exercises:</b> butterfly, seated pancake, revolver stretch.</li><li><b>Load:</b> light weights only.</li><li><b>Intensity:</b> a deep, uncomfortable stretch in the muscle, never pain in a joint.</li><li><b>Timing:</b> never before climbing.</li></ul>"}, "fingers": {"title": "Finger care", "when": "Niggle resolved, on watch", "body": "<ul><li>Fingerboard: half crimp or open hand, no full crimp. On the wall, full crimp is fine when it’s the right grip for the hold, just not your default for everything.</li><li>Build any new intense grip gradually rather than cranking it at your limit straight away.</li><li>Never fail hangs. Keep a rest day between hard finger days.</li><li>Don’t cram finger training after a break or a trip.</li><li>If the niggle comes back: train well under the pain threshold, skip max testing, and go back to lighter, longer hangs. Sharp pain, swelling, clicking, or symptoms lasting more than about 2 weeks mean a physio.</li></ul>"}, "testday": {"title": "Monthly test day", "when": "First Wednesday of the month", "body": "<p>Replaces that day’s max hangs. Fresh fingers and a full warm-up first. Use the Monthly Test form; every test has a “What is this?” with full instructions.</p><ol><li>Max hang: 20 mm half crimp, 7 s attempts, building to failure. Failure is your index finger opening out of the half crimp. Rest at least 3 min near your max.</li><li>Long rest, then 60% repeaters (optional).</li><li>2-rep max pull-up (optional).</li><li>Forward bend and pancake.</li><li>Choose the month’s focus.</li></ol><p>Then your normal commercial session, kept easy.</p>"}};
+  var GUIDE_ORDER = ["warmup", "board", "maxhang", "volume", "project", "technique", "strength", "flex", "fingers", "testday"];
+  var TEST_HELP = {"finger": "<p>Max testing loads your tendons and pulleys about as hard as anything you do. The Lattice coach in the video only tested once he’d been pain-free for a while. If anything in a finger hurts today, skip the finger tests and test later in the month.</p>", "bw": "<p>Strength is compared relative to bodyweight, so weigh yourself on the day you test. Every % in this app is (bodyweight + added kg) ÷ bodyweight.</p>", "maxhang": "<p><b>What it measures:</b> the most load your fingers can hold, relative to bodyweight. It’s the single best predictor of climbing grade in Lattice’s data, especially for bouldering.</p><p><b>How:</b></p><ol><li>After a full warm-up, hang a 20 mm edge with both hands in a half crimp (middle finger joints bent about 90°, thumb off).</li><li>Each attempt is a 7 s hang, Lattice\u2019s test duration. The benchmarks below come from 7 s hangs, so a shorter hang would flatter you. (Your weekly max hang sessions use 5 s; that\u2019s training, not testing.)</li><li>Start with feet on the floor, then bodyweight. While it feels easy, add big jumps (10 to 15 kg). As it gets hard, shrink the jumps, down to 1 kg near your limit.</li><li>Rest about 1 min early on, building to at least 3 min near max.</li><li><b>A hang fails the moment your index finger opens out of the half crimp</b>, or you can’t hold the time. This is a form rule and an injury rule: loaded tendons sliding through the pulleys is risky. Feet down immediately.</li><li>If a failed attempt was close and you feel safe, one more try is fine. If you’ve been going a long time, stop.</li></ol><p><b>Log:</b> the heaviest <i>clean</i> hang as kg added (negative if you used a pulley to take weight off).</p><p><b>Benchmarks (V5, male):</b> about 132% average; under 114% means finger strength is very likely limiting you. Women need about 10% less. These describe a group; they don’t decide what you can climb.</p>", "rep60": "<p><b>What it measures:</b> forearm endurance (power endurance). Lattice found the 60% result predicts your whole endurance profile well.</p><p><b>How:</b> after a long rest following the max hang (or on another day), hang 60% of your max total load, which the app calculates for you once you enter the max hang. If that’s less than your bodyweight, take weight off with a pulley or similar. Then do repeaters on the same 20 mm half crimp: 7 s on, 3 s off, until you can’t complete a hang or your grip opens.</p><p><b>Log:</b> total time to failure in seconds.</p><p>For a boulderer this matters less than max strength. Track the trend rather than chasing a number.</p>", "pull2rm": "<p><b>What it measures:</b> pulling strength, the second big predictor after fingers.</p><p><b>How:</b> after the warm-up, do sets of 2 strict pull-ups (dead hang at the bottom, chin clearly over the bar, no kipping), adding weight in small jumps with about 3 min rest, until you can’t complete 2 clean reps.</p><p><b>Log:</b> the heaviest added weight you did 2 clean reps with. V5 average is about 133% of bodyweight (male), 130% (female).</p>", "fwd": "<p><b>What it measures:</b> posterior chain flexibility (hamstrings, back). Do it warm.</p><p><b>How:</b> stand with feet together, legs straight, and fold forward as far as you can without bending your knees.</p><p><b>Rate it:</b> Poor = fingertips don’t reach the floor. OK = fingertips or knuckles reach. Good = palms flat on the floor.</p>", "pancake": "<p><b>What it measures:</b> hip flexibility for wide feet and high steps, plus hamstrings.</p><p><b>How:</b> sit with legs straight and spread as wide as is comfortable, then fold forward with a flat back, leading with your chest.</p><p><b>Rate it:</b> Poor = torso stays mostly upright. OK = you fold partway, elbows or forearms toward the floor. Good = chest close to the floor.</p><p>Lattice compares you to reference photos; these levels are a simple stand-in, so rate yourself the same way each month.</p>"};
+  var FOCUS_GUIDE = {"Fingers": ["maxhang", "Max hangs are the priority. Keep Wednesday’s hangs on fresh fingers, log every load, and add small increments only after a week where every set was clean. On the wall, deliberately use the half crimp you’re building."], "Board": ["board", "Your fingers are strong for your grade, so turn strength into power. Make Monday’s limit session the hardest of your week and hangboard just to maintain. Start training grips specific to what you climb, like pinches or slopers."], "Pulling": ["strength", "Don’t skip Thursday (or post-Saturday) strength: weighted pull-ups, 3 to 4 sets of 6 to 8 at about 80%, 1 to 2 reps in reserve, plus antagonist and rotator cuff work."], "Volume": ["volume", "Climb more. Grow Wednesday’s climb count every week and use 5x3 intervals. Keep Saturday closer to volume than projecting this month."], "Flex": ["flex", "Tempo stretching twice a week (Thursday and after Saturday): butterfly, seated pancake, revolver at a 3-2-2-1 tempo. Keep the leg work in every warm-up."]};
+  var TYPE_GUIDE = { Hangboard:"maxhang", Kilter:"board", Commercial:"volume", Weight:"strength", Test:"testday" };
+
+  /* ---------------- Weekly plan: the app follows this ---------------- */
+  var PLAN = {"1": {"short": "Board", "title": "Kilter limit session", "kind": "train", "note": "Hardest climbing of the week.", "items": [{"type": "Kilter", "label": "Limit session", "guide": "board"}], "steps": ["Warm-up with legs, push/pull and the one-hand pulls (3 s at 80–90%)", "5–6 easy board problems, finish with a few dynamic moves", "1–2 limit problems, about 20 min each on a timer", "Rest 2–5 min between attempts; set mini goals", "Stop when power drops (about 40 min of real trying)", "Log the problem and your best link"]}, "2": {"short": "Rest", "title": "Rest", "kind": "rest", "note": "Recovery before Wednesday’s max hangs.", "items": [], "steps": []}, "3": {"short": "Hang+Gym", "title": "Max hangs, then commercial gym", "kind": "train", "note": "Strength first on fresh fingers, then mileage and technique.", "items": [{"type": "Hangboard", "label": "Max hangs", "guide": "maxhang"}, {"type": "Commercial", "label": "Volume + technique", "guide": "volume"}], "steps": ["Full warm-up", "Max hangs: 20 mm half crimp, 10 s, 2–3 min rest, about 6 sets at 8–9/10", "Log the load; rest 10–15 min", "Climb below your limit: mileage or 5x3 intervals", "One or two technique drills (see the guide)", "Grow total climbs a little each week"]}, "4": {"short": "Str", "title": "Strength + core (optional)", "kind": "optional", "note": "Light on the fingers. If you skip it, do it after Saturday’s session.", "items": [{"type": "Weight", "label": "Strength + core", "guide": "strength"}], "steps": ["Weighted pull-ups: 3–4 × 6–8 at about 80%, 1–2 reps in reserve", "Push-ups or shoulder press, rotator cuff external rotations", "One core block (floor, rings or bar)", "Tempo stretching: butterfly, seated pancake, revolver"]}, "5": {"short": "Rest", "title": "Rest", "kind": "rest", "note": "Fresh for Saturday’s projecting.", "items": [], "steps": []}, "6": {"short": "Project", "title": "Commercial projecting", "kind": "train", "note": "Hard moves on varied terrain.", "items": [{"type": "Commercial", "label": "Projecting", "guide": "project"}], "steps": ["Full warm-up with the one-hand pulls", "1–2 hard boulders, 20 min timer each", "Don’t always start from the bottom; commit to one beta per attempt", "Every few weeks: comp format (3 × 20 min working, then 3 attempts each in 5 min)", "Then easier climbing or a weak style", "Strength + stretching after, if Thursday was skipped"]}, "0": {"short": "Rest", "title": "Rest", "kind": "rest", "note": "Fresh for Monday’s board.", "items": [], "steps": []}};
+  var DOW_SHORT = ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
+
+  function planFor(ds){
+    var dow = dowOf(ds);
+    var p = JSON.parse(JSON.stringify(PLAN[dow]));
+    if(dow===3 && parseInt(ds.slice(8),10)<=7){
+      var mk = monthKey(ds);
+      var testedEarlier = sessions.some(function(s){ return s.type==="Test" && monthKey(s.date)===mk && s.date<ds; });
+      if(!testedEarlier){
+        p.items[0] = { type:"Test", label:"Monthly test (replaces max hangs)", guide:"testday" };
+        p.title = "Monthly test, then commercial gym";
+        p.note = "First Wednesday of the month: test instead of max hangs, then keep the climbing easy.";
+        p.steps[1] = "Monthly test instead of max hangs (log it as Monthly Test)";
+      }
+    }
+    if(dow===6){
+      var thu = shiftDays(ds, -2);
+      if(thu<=todayStr() && !sessionsOn(thu).some(function(s){ return s.type==="Weight"; })){
+        p.items.push({ type:"Weight", label:"Strength + core (Thursday skipped)", guide:"strength", optional:true });
+      }
+    }
+    return p;
+  }
+  function itemDone(ds, item){
+    return sessionsOn(ds).some(function(s){
+      return s.type===item.type || (item.type==="Hangboard" && s.type==="Test") || (item.type==="Test" && s.type==="Hangboard");
+    });
+  }
+  /* done / partial / missed / skipped / rest / extra / today / planned */
+  function dayStatus(ds){
+    var p = planFor(ds), today = todayStr();
+    var logged = sessionsOn(ds).length;
+    if(p.kind==="rest") return logged ? "extra" : (ds>today ? "planned-rest" : "rest");
+    var req = p.items.filter(function(i){ return !i.optional; });
+    var done = req.filter(function(i){ return itemDone(ds,i); }).length;
+    if(p.kind==="optional"){
+      if(done) return "done";
+      return ds<today ? "skipped" : (ds===today ? "today" : "planned");
+    }
+    if(done===req.length) return "done";
+    if(ds>today) return "planned";
+    if(ds===today) return done ? "partial" : "today";
+    return done ? "partial" : "missed";
+  }
+  var STATUS_LABEL = { done:"Done", partial:"Partly done", missed:"Missed", skipped:"Skipped", rest:"Rest", "planned-rest":"Rest", extra:"Extra session", today:"Today", planned:"Planned" };
+
+  function weekStartOf(ds){ return shiftDays(ds, -((dowOf(ds)+6)%7)); }
+
+  function weekStripHtml(){
+    var today = todayStr(), ws = weekStartOf(today), cells = "";
+    for(var i=0;i<7;i++){
+      var ds = shiftDays(ws, i), p = planFor(ds), st = dayStatus(ds);
+      cells += '<button type="button" class="ws-cell st-'+st+(ds===today?" is-today":"")+'" data-date="'+ds+'" aria-label="'+DOW_SHORT[dowOf(ds)]+': '+esc(p.title)+', '+STATUS_LABEL[st]+'">'+
+        '<span class="ws-dow">'+DOW_SHORT[dowOf(ds)].charAt(0)+'</span>'+
+        '<span class="ws-lbl">'+esc(p.short)+'</span>'+
+        '<span class="ws-mark"></span></button>';
+    }
+    return '<div class="week-strip">'+cells+'</div>'+
+      '<div class="ws-legend"><span><i class="st-done"></i>done</span><span><i class="st-partial"></i>partly</span><span><i class="st-missed"></i>missed</span><span><i class="st-planned"></i>to do</span></div>';
+  }
+
+  function todayCardHtml(){
+    var today = todayStr(), p = planFor(today), st = dayStatus(today);
+    var t = testThisMonth();
+    var html = '<div class="sec"><div class="sec-head"><span class="sec-title">Today · '+DOW_SHORT[dowOf(today)]+'</span>'+
+      '</div>';
+    html += '<div class="today-card'+(p.kind==="rest"?" rest":"")+'">';
+    html += '<div class="mc-focus">'+esc(p.title)+'</div><div class="mc-why">'+esc(p.note)+'</div>';
+    if(p.kind==="rest"){
+      var nd = shiftDays(today,1), np = planFor(nd);
+      for(var k=0;k<6 && np.kind==="rest";k++){ nd = shiftDays(nd,1); np = planFor(nd); }
+      html += '<div class="mc-stats">Next: '+DOW_SHORT[dowOf(nd)]+' · '+esc(np.title)+'</div>';
+      if(st==="extra") html += '<div class="mc-also">You logged a session on a rest day. Fine occasionally; protect the rest before hard days.</div>';
+    } else {
+      html += '<div class="td-items">'+p.items.map(function(it){
+        var done = itemDone(today, it), meta = TYPES[it.type] || {color:"#999"};
+        return '<div class="td-item"><span class="wk-dot" style="background:'+meta.color+'"></span>'+
+          '<span class="td-name">'+esc(it.label)+(it.optional?' <span class="td-opt">optional</span>':'')+'</span>'+
+          (done ? '<span class="wk-status ok">Logged</span>'
+                : '<button type="button" class="td-log" data-log-type="'+it.type+'">Log</button>')+
+          '<button type="button" class="td-how" data-guide="'+it.guide+'">How</button></div>';
+      }).join("")+'</div>';
+      html += '<details class="explain" style="margin-top:10px"><summary>Session steps</summary><div><ol>'+
+        p.steps.map(function(s){ return '<li>'+esc(s)+'</li>'; }).join("")+'</ol></div></details>';
+    }
+    html += '</div></div>';
+    html += '<div class="sec"><div class="sec-head"><span class="sec-title">This week</span>'+
+      '<span class="sec-note">'+weekDoneCount()+'</span></div>'+weekStripHtml()+'</div>';
+    return html;
+  }
+  function weekDoneCount(){
+    var today = todayStr(), ws = weekStartOf(today), planned = 0, done = 0;
+    for(var i=0;i<7;i++){
+      var ds = shiftDays(ws,i), p = planFor(ds);
+      if(p.kind!=="train") continue;
+      planned++;
+      if(dayStatus(ds)==="done") done++;
+    }
+    return done+" / "+planned+" key sessions";
+  }
+  function openGuide(key){
+    switchView("plan");
+    var el = document.getElementById("view-plan");
+    var d = el.querySelector('details.guide[data-key="'+key+'"]');
+    if(d){ d.open = true; d.scrollIntoView({ behavior:"smooth", block:"start" }); }
+  }
+  function bindToday(el){
+    var logs = el.querySelectorAll("button[data-log-type]");
+    for(var i=0;i<logs.length;i++){
+      logs[i].onclick = (function(b){ return function(){ openModal({ date:todayStr(), type:b.dataset.logType }); }; })(logs[i]);
+    }
+    var hows = el.querySelectorAll(".td-how[data-guide], .wk-link[data-guide]");
+    for(var j=0;j<hows.length;j++){
+      hows[j].onclick = (function(b){ return function(){ openGuide(b.dataset.guide); }; })(hows[j]);
+    }
+    var wcs = el.querySelectorAll(".ws-cell");
+    for(var k=0;k<wcs.length;k++){
+      wcs[k].onclick = (function(b){ return function(){
+        selectedDate = b.dataset.date; calYear = yearOf(selectedDate); calMonth = monthOf(selectedDate);
+        switchView("calendar");
+      }; })(wcs[k]);
+    }
+  }
+
+  function explain(key){
+    return '<details class="explain"><summary>What is this?</summary><div>'+TEST_HELP[key]+'</div></details>';
+  }
+  function guideHtml(key, open){
+    var g = GUIDES[key];
+    return '<details class="guide" data-key="'+key+'"'+(open?" open":"")+'><summary><span>'+g.title+'</span><span class="g-when">'+g.when+'</span></summary>'+
+      '<div class="gb">'+g.body+'</div></details>';
+  }
+
+  var HABITS = [
+    "Warm up properly, legs included",
+    "Rest longer than you think between hard attempts",
+    "Brush holds; keep skin dry and cool",
+    "Read hold direction and the good bits from the ground",
+    "Commit to one beta per attempt; try harder before changing it",
+    "Re-climb and clean up hard boulders; don’t walk away from a sloppy send",
+    "Project with a timer, not with chatting",
+    "Work your weak styles, not just your grades",
+    "Vary grip types",
+    "Log your hang loads",
+    "Stick with the plan for months; don’t chase trends or overanalyse one bad session"
+  ];
+
+  var PLAN_START = "2026-12-07";   /* Monday the current weekly plan began */
+
+  function planLedeHtml(){
+    var today = todayStr(), t = testThisMonth();
+    var wk = Math.floor((dateFromStr(weekStartOf(today)) - dateFromStr(PLAN_START)) / (7*86400000)) + 1;
+    return '<div class="plan-lede">'+
+      '<span><strong>Week '+Math.max(1,wk)+'</strong> of the plan</span>'+
+      '<span>'+weekDoneCount()+'</span>'+
+      (t && t.focus ? '<span>Focus: <strong>'+esc(focusLabel(t.focus))+'</strong></span>' : '<span>No test yet this month</span>')+
+    '</div>';
+  }
+
+  function comingUpHtml(){
+    var today = todayStr(), rows = "", n = 0;
+    for(var i=1;i<=7 && n<3;i++){
+      var ds = shiftDays(today,i), p = planFor(ds);
+      if(p.kind==="rest") continue;
+      n++;
+      rows += '<div class="wk-row base">'+
+        '<span class="wk-day">'+(i===1?"Tmrw":DOW_SHORT[dowOf(ds)])+'</span>'+
+        '<span class="wk-name">'+esc(p.title)+'<span class="wk-type">'+esc(p.note)+'</span></span>'+
+        (p.items[0] ? '<button type="button" class="wk-link" data-guide="'+p.items[0].guide+'">How</button>' : '')+
+      '</div>';
+    }
+    return '<div class="sec"><div class="sec-head"><span class="sec-title">Coming up</span></div><div class="wk">'+rows+'</div></div>';
+  }
+
+  /* key sessions done vs planned, per week since the plan started */
+  function adherenceHtml(){
+    var today = todayStr(), ws = weekStartOf(today), rows = "";
+    var start = PLAN_START, weeks = [];
+    for(var w=0; w<8; w++){
+      var s = shiftDays(ws, -7*w);
+      if(s < start) break;
+      weeks.push(s);
+    }
+    weeks.reverse().forEach(function(s){
+      var planned = 0, done = 0, partial = 0;
+      for(var i=0;i<7;i++){
+        var ds = shiftDays(s,i), p = planFor(ds);
+        if(p.kind!=="train" || ds>today) { if(p.kind==="train") planned++; continue; }
+        planned++;
+        var st = dayStatus(ds);
+        if(st==="done") done++; else if(st==="partial") partial++;
+      }
+      var pct = planned ? Math.round(done/planned*100) : 0;
+      rows += '<div class="pyr-row" style="grid-template-columns:64px 1fr 44px">'+
+        '<span class="pyr-g">'+fmtDate(s).replace(/, \d{4}$/,"")+'</span>'+
+        '<span class="adh-track"><span class="adh-bar" style="width:'+pct+'%"></span>'+
+          (partial?'<span class="adh-part" style="width:'+Math.round(partial/planned*100)+'%"></span>':'')+'</span>'+
+        '<span class="pyr-n">'+done+'/'+planned+'</span></div>';
+    });
+    return '<div class="chart-card"><div class="chart-title">Plan adherence</div>'+
+      '<div class="chart-sub">Key sessions done per week (Mon board, Wed hangs + gym, Sat projecting). Amber = partly done.</div>'+
+      '<div class="pyr">'+rows+'</div></div>';
+  }
+
+  function overviewHtml(){
+    var week = sessionsSince(daysAgoStr(6));
+    var month = sessionsSince(daysAgoStr(29));
+    var climbsWeek = week.reduce(function(a,s){ return a+climbCount(s); },0);
+    var lh = lastOfType("Hangboard", function(s){ return s.weight!=null; });
+    var heat = heatmapHtml();
+    return '<div class="hero" style="margin-bottom:18px"><div class="hero-grid">'+
+        '<div class="hero-cell"><div class="hv">'+week.length+'</div><div class="hl">Sessions 7d</div></div>'+
+        '<div class="hero-cell"><div class="hv">'+month.length+'</div><div class="hl">30 days</div></div>'+
+        '<div class="hero-cell"><div class="hv">'+(climbsWeek||"\u2014")+'</div><div class="hl">Climbs 7d</div></div>'+
+        '<div class="hero-cell"><div class="hv">'+(lh?lh.weight+'<span class="unit"> kg</span>':"\u2014")+'</div><div class="hl">Hangboard</div></div>'+
+      '</div></div>'+
+      adherenceHtml()+
+      '<div class="sec"><div class="sec-head"><span class="sec-title">Consistency</span>'+
+      '<span class="sec-note">'+heat.trained+(heat.trained===1?" day":" days")+' / 12 weeks</span></div>'+heat.html+'</div>';
+  }
+
+  function nextPlannedType(){
+    var today = todayStr(), p = planFor(today);
+    var it = p.items.filter(function(i){ return !itemDone(today, i); })[0];
+    return it ? it.type : null;
+  }
+
+  function renderPlan(){
+    var el = document.getElementById("view-plan");
+    var today = todayStr();
+    var t = testThisMonth();
+    var html = "";
+
+    html += '<div class="sec"><div class="sec-head"><span class="sec-title">'+esc(monthName(today))+'</span>'+
+      (t?'<span class="sec-note">tested '+fmtDate(t.date)+'</span>':'')+'</div>';
+    if(t && t.focus && FOCUS_GUIDE[t.focus]){
+      var fg = FOCUS_GUIDE[t.focus];
+      var others = focusPlan(t).filter(function(p){ return p.key!==t.focus; }).slice(0,2);
+      html += '<div class="month-card">'+
+        '<div class="mc-kick">This month’s focus</div>'+
+        '<div class="mc-focus" style="margin-top:4px">'+esc(focusLabel(t.focus))+'</div>'+
+        (t.goal?'<div class="mc-goal">Goal: '+esc(t.goal)+'</div>':'')+
+        '<div class="mc-why" style="color:var(--ink)">'+esc(fg[1])+'</div>'+
+        (others.length?'<div class="mc-also">Secondary: '+others.map(function(p){ return esc(focusLabel(p.key)); }).join(", ")+'</div>':'')+
+        '</div>';
+    } else {
+      html += '<div class="month-card due">'+
+        '<div class="mc-title">No test logged this month</div>'+
+        '<div class="mc-why">The test runs on the first Wednesday of the month in place of max hangs, and sets which part of the week to push hardest. Until then, follow the week below as written.</div>'+
+        '<div class="mc-actions"><button type="button" class="btn-primary" id="plan-start-test">Start test</button></div></div>';
+    }
+    html += '</div>';
+
+    var ws = weekStartOf(today);
+    html += '<div class="sec"><div class="sec-head"><span class="sec-title">Your week</span>'+
+      '<span class="sec-note">'+weekDoneCount()+'</span></div><div class="wk">';
+    for(var i=0;i<7;i++){
+      var ds = shiftDays(ws,i), p = planFor(ds), st = dayStatus(ds);
+      var guideKeys = p.items.map(function(it){ return it.guide; });
+      html += '<div class="wk-row base'+(ds===today?" is-today":"")+'">'+
+        '<span class="wk-day">'+DOW_SHORT[dowOf(ds)]+'</span>'+
+        '<span class="wk-name">'+esc(p.title)+'<span class="wk-type">'+esc(p.note)+'</span>'+
+        (guideKeys.length?'<span class="wk-links">'+guideKeys.map(function(k){ return '<button type="button" class="wk-link" data-guide="'+k+'">'+esc(GUIDES[k].title)+'</button>'; }).join("")+'</span>':'')+
+        '</span>'+
+        '<span class="wk-status st-'+st+'">'+STATUS_LABEL[st]+'</span>'+
+      '</div>';
+    }
+    html += '</div><div class="hint" style="margin-top:8px">Hard finger days (Mon, Wed, Sat) each follow a rest day. Hardest work first, within a day and across the week.</div></div>';
+
+    html += '<div class="sec"><div class="sec-head"><span class="sec-title">How to train</span></div>'+
+      GUIDE_ORDER.map(function(k){ return guideHtml(k, false); }).join("")+'</div>';
+
+    html += '<div class="sec"><div class="sec-head"><span class="sec-title">Habits</span></div><div class="wk">'+
+      HABITS.map(function(h){ return '<div class="wk-row"><span class="wk-dot" style="background:var(--brand)"></span><span class="wk-name" style="font-weight:600">'+esc(h)+'</span></div>'; }).join("")+
+      '</div></div>';
+
+    html += '<div class="sec"><div class="sec-head"><span class="sec-title">The monthly test, explained</span></div>'+
+      '<details class="guide"><summary><span>Why test at all</span><span class="g-when">Relevance × gap</span></summary><div class="gb">'+
+        '<p>Training priority comes from two things: how much an attribute matters for your goal, and how far you are from where you need to be. Finger and pulling strength matter for almost every goal; testing tells you whether yours are a weakness for your grade.</p>'+
+        '<p>If you’re already strong somewhere, you don’t drop it; you just spend less time on it. Test every 1 to 2 months, at the start of a block.</p></div></details>'+
+      [["maxhang","Max hang","Finger strength"],["rep60","60% repeaters","Forearm endurance"],["pull2rm","2-rep max pull-up","Pulling strength"],["fwd","Forward bend","Flexibility"],["pancake","Pancake","Flexibility"]].map(function(x){
+        return '<details class="guide"><summary><span>'+x[1]+'</span><span class="g-when">'+x[2]+'</span></summary><div class="gb">'+TEST_HELP[x[0]]+'</div></details>';
+      }).join("")+'</div>';
+
+    html += '<div class="sec"><div class="sec-head"><span class="sec-title">Why this plan</span></div>'+
+      '<details class="guide"><summary><span>Breaking the V5–V6 plateau</span><span class="g-when">The short version</span></summary><div class="gb">'+
+        '<ul>'+
+        '<li><b>Fingers are the biggest lever.</b> Train them directly and patiently, on fresh fingers, and use that strength on the wall.</li>'+
+        '<li><b>One quality limit session a week.</b> Few problems, long rests, every attempt at maximal intent.</li>'+
+        '<li><b>Volume is the other half.</b> Mileage on easier climbs, grown weekly; that’s also where technique gets built.</li>'+
+        '<li><b>Recovery is training.</b> Spread the hard days; a real rest day beats extra sets.</li>'+
+        '<li><b>Build the base:</b> strength protects joints, core moves weight to your feet, flexibility opens moves.</li>'+
+        '<li><b>Test, then prioritise</b> the biggest gap.</li>'+
+        '<li><b>Stick with it for months.</b> Constant switching is the most common reason training doesn’t work.</li>'+
+        '</ul></div></details></div>';
+
+    el.innerHTML = html;
+    var stt = el.querySelector("#plan-start-test");
+    if(stt) stt.onclick = function(){ openModal({ date:todayStr(), type:"Test" }); };
+    var links = el.querySelectorAll(".wk-link[data-guide]");
+    for(var j=0;j<links.length;j++){
+      links[j].onclick = (function(b){ return function(){
+        var d = el.querySelector('details.guide[data-key="'+b.dataset.guide+'"]');
+        if(d){ d.open = true; d.scrollIntoView({ behavior:"smooth", block:"start" }); }
+      }; })(links[j]);
+    }
+  }
+
   /* ---------------- Calendar state ---------------- */
   var calYear, calMonth;
   var selectedDate = todayStr();
@@ -761,16 +1383,26 @@
         (s.secPerRep!=null?" \u00b7 "+s.secPerRep+"s\/rep":"")+
         " \u00b7 "+(s.clean===true?"clean":(s.clean===false?"form broke":"\u2014"));
     }
+    if(s.type==="Test"){
+      var tp = [], thp = pctBW(s.bodyweight, s.maxHang), tpp = pctBW(s.bodyweight, s.pull2rm);
+      if(s.fingerOk===false) tp.push("finger not tested");
+      if(s.maxHang!=null) tp.push("hang "+signed(s.maxHang)+"kg"+(thp!=null?" ("+Math.round(thp)+"%)":""));
+      if(s.rep60!=null) tp.push("60% "+s.rep60+"s");
+      if(s.pull2rm!=null) tp.push("pull "+signed(s.pull2rm)+"kg"+(tpp!=null?" ("+Math.round(tpp)+"%)":""));
+      if(s.forwardBend || s.pancake) tp.push("flex "+(s.forwardBend||"?")+"/"+(s.pancake||"?"));
+      if(s.focus) tp.push("focus: "+focusLabel(s.focus));
+      return tp.length ? esc(tp.join(" · ")) : "—";
+    }
     if(s.type==="SubMax"){
       return (s.reps!=null?s.reps:"?")+" reps \u00d7 "+(s.secPerRep!=null?s.secPerRep:"?")+"s";
     }
     if(s.type==="Kilter"){
-      return (s.angle!=null?s.angle+"\u00b0 \u00b7 ":"")+climbsSummary(s.climbs);
+      return (s.angle!=null?s.angle+"\u00b0 \u00b7 ":"")+climbsSummary(s.climbs)+projSuffix(s);
     }
     if(s.type==="Commercial"){
       var bc = s.bandCounts||{};
       var segs = BANDS.filter(function(b){ return bc[b]; }).map(function(b){ return b+": "+bc[b]; });
-      return (s.gym?esc(s.gym)+" \u00b7 ":"")+(segs.length?segs.join(", "):"\u2014");
+      return (s.gym?esc(s.gym)+" \u00b7 ":"")+(segs.length?segs.join(", "):"\u2014")+projSuffix(s);
     }
     if(s.type==="Weight"){
       var comps = s.components||[];
@@ -846,6 +1478,7 @@
       if(!form.components) form.components = [];
     } else {
       form = blankForm(existing && existing.date);
+      if(existing && existing.type) form.type = existing.type;
     }
     renderModal();
   }
@@ -874,6 +1507,15 @@
     if(g("f-gym")!==undefined) form.gym = g("f-gym");
     if(g("f-location")!==undefined) form.location = g("f-location");
     if(g("f-notes")!==undefined) form.notes = g("f-notes");
+    var tn;
+    if((tn=numOrNull(g("f-bw")))!==undefined) form.bodyweight = tn;
+    if((tn=numOrNull(g("f-maxhang")))!==undefined) form.maxHang = tn;
+    if((tn=numOrNull(g("f-rep60"), true))!==undefined) form.rep60 = tn;
+    if((tn=numOrNull(g("f-pull2rm")))!==undefined) form.pull2rm = tn;
+    if(g("f-goal")!==undefined) form.goal = g("f-goal");
+    /* only store project fields when filled, so re-saving an old record never adds keys */
+    if(g("f-project")!==undefined){ var pj = g("f-project").trim(); if(pj) form.project = pj; else delete form.project; }
+    if(g("f-progress")!==undefined){ var pgv = g("f-progress").trim(); if(pgv) form.progress = pgv; else delete form.progress; }
 
     BANDS.forEach(function(b){
       var v = g("f-band-"+b);
@@ -931,9 +1573,23 @@
       '</div></div>';
   }
 
+  function projectFieldsHtml(){
+    var last = lastOfType(form.type, function(s){ return s.project && s.id!==form.id; });
+    return '<div class="field"><label class="lbl">Limit project (optional)</label>'+
+      '<div style="display:flex;gap:8px">'+
+      '<input type="text" id="f-project" placeholder="problem name" value="'+(form.project?esc(form.project):"")+'">'+
+      '<input type="text" id="f-progress" placeholder="best link, e.g. moves 2\u20135" value="'+(form.progress?esc(form.progress):"")+'"></div>'+
+      '<div class="hint">'+(last?'Last project: '+esc(last.project)+(last.progress?', best: '+esc(last.progress):'')+' ('+fmtDate(last.date)+')':'Log the problem and your best link so progress shows week to week.')+'</div></div>';
+  }
+  function projSuffix(s){
+    return s.project ? " \u00b7 project: "+esc(s.project)+(s.progress?" ("+esc(s.progress)+")":"") : "";
+  }
+
   function typeFieldsHtml(){
     var lh, specific;
-    if(form.type==="Hangboard"){
+    if(form.type==="Test"){
+      specific = testFieldsHtml();
+    } else if(form.type==="Hangboard"){
       lh = lastOfType("Hangboard", function(s){ return s.weight!=null; });
       specific =
         '<div class="field"><label class="lbl">Edge (optional)</label>'+
@@ -948,7 +1604,7 @@
         '<div class="field"><label class="lbl">Working sets completed</label>'+
         '<input type="number" step="1" min="0" max="12" id="f-sets" placeholder="e.g. 6" value="'+(form.sets!=null?esc(form.sets):"")+'"></div>'+
         '<div class="field"><label class="lbl">Seconds per rep</label>'+
-        '<input type="number" step="1" min="0" id="f-subsec" placeholder="e.g. 7" value="'+(form.secPerRep!=null?esc(form.secPerRep):"")+'"></div>'+
+        '<input type="number" step="1" min="0" id="f-subsec" placeholder="plan: 10" value="'+(form.secPerRep!=null?esc(form.secPerRep):"")+'"></div>'+
         '<div class="field"><label class="lbl">Were all working sets clean? (good form, never failed)</label>'+
         '<div class="seg" id="f-clean">'+
         '<button type="button" data-v="yes" class="'+(form.clean===true?"sel":"")+'">Yes, all clean</button>'+
@@ -966,7 +1622,8 @@
         '<input type="number" step="1" id="f-angle" placeholder="e.g. 40" value="'+(form.angle!=null?esc(form.angle):"")+'"></div>'+
         '<div class="field"><label class="lbl">Climbs by grade</label>'+
         '<div id="grade-rows">'+gradeRowsHtml(form.climbs||[], KILTER_GRADES)+'</div>'+
-        '<button type="button" class="add-grade-btn" id="add-grade">+ Add grade</button></div>';
+        '<button type="button" class="add-grade-btn" id="add-grade">+ Add grade</button></div>'+
+        projectFieldsHtml();
     } else if(form.type==="Commercial"){
       var bc = form.bandCounts || {};
       specific =
@@ -978,7 +1635,8 @@
           return '<div style="flex:1"><div class="hint" style="margin:0 0 4px">'+b+'</div>'+
             '<input type="number" min="0" step="1" id="f-band-'+b+'" placeholder="0" value="'+(bc[b]!=null?esc(bc[b]):"")+'"></div>';
         }).join("")+
-        '</div></div>';
+        '</div></div>'+
+        projectFieldsHtml();
     } else if(form.type==="Weight"){
       var comps = form.components || [];
       var compButtons = WEIGHT_COMPONENTS.map(function(c){
@@ -1012,6 +1670,11 @@
         '<div class="field"><label class="lbl">Routes by grade</label>'+
         '<div id="grade-rows">'+gradeRowsHtml(form.climbs||[], ROUTE_GRADES)+'</div>'+
         '<button type="button" class="add-grade-btn" id="add-grade">+ Add grade</button></div>';
+    }
+    var gkey = form.type==="Commercial" ? (dowOf(form.date||todayStr())===6 ? "project" : "volume") : TYPE_GUIDE[form.type];
+    if(gkey && GUIDES[gkey]){
+      var tg = GUIDES[gkey];
+      specific = '<details class="explain session-how"><summary>How to run this session</summary><div>'+tg.body+'</div></details>'+specific;
     }
     return specific;
   }
@@ -1114,6 +1777,26 @@
         renderModal();
       }; })(grRemoves[r]);
     }
+    if(form.type==="Test"){
+      [["f-fingerok","fingerOk"],["f-fwd","forwardBend"],["f-pancake","pancake"],["f-focus","focus"]].forEach(function(pair){
+        var seg = root.querySelector("#"+pair[0]);
+        if(!seg) return;
+        var bs = seg.querySelectorAll("button");
+        for(var k=0;k<bs.length;k++){
+          bs[k].onclick = (function(b){ return function(){
+            syncForm(root);
+            if(pair[1]==="fingerOk") form.fingerOk = (b.dataset.v==="yes");
+            else form[pair[1]] = (form[pair[1]]===b.dataset.v) ? null : b.dataset.v;
+            renderModal();
+          }; })(bs[k]);
+        }
+      });
+      ["f-bw","f-maxhang","f-rep60","f-pull2rm"].forEach(function(id){
+        var inp = root.querySelector("#"+id);
+        if(inp) inp.addEventListener("input", function(){ updateTestLive(root); });
+      });
+      updateTestLive(root);
+    }
     document.getElementById("f-submit").onclick = function(){ submitSession(root); };
     var delBtn = document.getElementById("f-delete");
     if(delBtn){
@@ -1130,6 +1813,14 @@
     syncForm(root);
     if(!form.date){ toast("Pick a date"); return; }
     if(form.type==="Hangboard" && (form.weight==null || isNaN(form.weight))){ toast("Enter the working weight"); return; }
+    if(form.type==="Test"){
+      if(form.fingerOk===false){ form.maxHang = null; form.rep60 = null; }
+      if((form.maxHang!=null || form.pull2rm!=null) && !(form.bodyweight>0)){ toast("Enter bodyweight to get % of bodyweight"); return; }
+      if(!form.focus){
+        var plan = focusPlan(form);
+        form.focus = plan.length ? plan[0].key : null;
+      }
+    }
     var rec = {};
     for(var p in form){ if(form.hasOwnProperty(p)) rec[p]=form[p]; }
     if(rec.id){
@@ -1148,7 +1839,7 @@
 
   /* ---------------- Progress ---------------- */
   var progressTab = "Hangboard";
-  var PROGRESS_TABS = ["Hangboard","Kilter","Commercial","Route","Weight"];
+  var PROGRESS_TABS = ["Tests","Hangboard","Kilter","Commercial","Route","Weight"];
 
   function vGradeNum(g){ return parseInt(String(g).replace(/[^0-9]/g,""),10); }
 
@@ -1158,10 +1849,7 @@
     var thisWeek = sessions.filter(function(s){ return s.date>=weekAgoStr; }).length;
 
     var html =
-      '<div class="stats">'+
-        '<div class="stat"><div class="s-lbl">Sessions this week</div><div class="s-val">'+thisWeek+'</div></div>'+
-        '<div class="stat"><div class="s-lbl">Total sessions logged</div><div class="s-val">'+sessions.length+'</div></div>'+
-      '</div>'+
+      overviewHtml()+
       '<div class="subtabs">'+
         PROGRESS_TABS.map(function(t){ return '<button type="button" class="subtab'+(progressTab===t?" on":"")+'" data-v="'+t+'">'+t+'</button>'; }).join("")+
       '</div>'+
@@ -1171,6 +1859,14 @@
     var btns = el.querySelectorAll(".subtab");
     for(var i=0;i<btns.length;i++){
       btns[i].onclick = (function(b){ return function(){ progressTab=b.dataset.v; renderProgress(); }; })(btns[i]);
+    }
+    var hc = el.querySelectorAll(".heat-cell");
+    for(var h=0;h<hc.length;h++){
+      hc[h].onclick = (function(b){ return function(){
+        if(b.disabled) return;
+        selectedDate = b.dataset.date; calYear = yearOf(selectedDate); calMonth = monthOf(selectedDate);
+        switchView("calendar");
+      }; })(hc[h]);
     }
     renderProgressBody();
   }
@@ -1182,7 +1878,8 @@
     var tick = dark?"#9aa2ab":"#5f5e5a";
     var grid = dark?"rgba(255,255,255,.08)":"rgba(0,0,0,.06)";
 
-    if(progressTab==="Hangboard") renderHangProgress(el, tick, grid);
+    if(progressTab==="Tests") renderTestProgress(el, tick, grid);
+    else if(progressTab==="Hangboard") renderHangProgress(el, tick, grid);
     else if(progressTab==="Kilter") renderKilterProgress(el, tick, grid);
     else if(progressTab==="Commercial") renderCommercialProgress(el, tick, grid);
     else if(progressTab==="Route") renderRouteProgress(el);
@@ -1264,6 +1961,81 @@
         type:"bar",
         data:{ labels: vols.map(function(v){ return fmtDate(v.date); }),
           datasets:[{ label:"Volume (s)", data: vols.map(function(v){ return hangVolume(v); }), backgroundColor:"#1F6C9F" }] },
+        options:{ responsive:true, maintainAspectRatio:false, plugins:{ legend:{display:false} },
+          scales:{ y:{ ticks:{color:tick}, grid:{color:grid}, beginAtZero:true }, x:{ ticks:{color:tick,maxRotation:45,autoSkip:true}, grid:{display:false} } } }
+      });
+    }
+  }
+
+  function renderTestProgress(el, tick, grid){
+    var ts = testsSorted();
+    var hs = ts.filter(function(s){ return pctBW(s.bodyweight, s.maxHang)!=null; });
+    var rs = ts.filter(function(s){ return s.rep60!=null; });
+    var last = hs.length ? hs[hs.length-1] : null, prev = hs.length>1 ? hs[hs.length-2] : null;
+    var lp = last ? pctBW(last.bodyweight, last.maxHang) : null;
+    var pv = prev ? pctBW(prev.bodyweight, prev.maxHang) : null;
+    var lpu = lastOfType("Test", function(s){ return pctBW(s.bodyweight, s.pull2rm)!=null; });
+    var html =
+      '<div class="stats">'+
+        '<div class="stat"><div class="s-lbl">Max hang, % bodyweight</div><div class="s-val">'+(lp!=null?r1(lp)+"%":"—")+'</div></div>'+
+        '<div class="stat"><div class="s-lbl">Change since last test</div><div class="s-val">'+(lp!=null&&pv!=null?signed(lp-pv)+"%":"—")+'</div></div>'+
+        '<div class="stat"><div class="s-lbl">Pull-up 2RM, % bodyweight</div><div class="s-val">'+(lpu?r1(pctBW(lpu.bodyweight, lpu.pull2rm))+"%":"—")+'</div></div>'+
+        '<div class="stat"><div class="s-lbl">Tests logged</div><div class="s-val">'+ts.length+'</div></div>'+
+      '</div>';
+    if(hs.length>=2){
+      html += '<div class="chart-card"><div class="chart-title">Max hang over time</div>'+
+        '<div class="chart-sub">% of bodyweight on 20 mm half crimp. Dashed lines: V5 average (132%) and one SD below (114%)</div>'+
+        '<div style="position:relative;height:220px"><canvas id="testHangChart" role="img" aria-label="Line chart of monthly max hang as percent of bodyweight">Max hang: '+hs.map(function(s){ return r1(pctBW(s.bodyweight,s.maxHang))+"%"; }).join(", ")+'</canvas></div></div>';
+    } else {
+      html += '<div class="empty">'+(hs.length===1?"One max hang test logged. Test again next month to see the trend.":"No max hang tests yet. The monthly test card on Home starts one.")+'</div>';
+    }
+    if(rs.length>=2){
+      html += '<div class="chart-card"><div class="chart-title">60% repeaters</div>'+
+        '<div class="chart-sub">Time to failure at 60% of max load, 7 s on / 3 s off</div>'+
+        '<div style="position:relative;height:200px"><canvas id="testRepChart" role="img" aria-label="Bar chart of 60% repeater time per test">Repeaters: '+rs.map(function(s){ return s.rep60+"s"; }).join(", ")+'</canvas></div></div>';
+    }
+    if(ts.length){
+      html += '<div class="sec-head" style="margin-top:20px"><span class="sec-title">All tests</span></div>';
+      ts.slice().reverse().forEach(function(s){
+        html += '<div class="h-item"><div class="h-top"><span class="type-chip" style="background:'+TYPES.Test.bg+';color:'+TYPES.Test.color+'">'+esc(monthName(s.date))+'</span>'+
+          '<span class="h-date">'+fmtDate(s.date)+'</span></div>'+
+          '<div class="h-detail">'+typeDetailLine(s)+'</div>'+
+          (s.goal?'<div class="h-notes">Goal: '+esc(s.goal)+'</div>':'')+
+          '<div class="h-foot" style="justify-content:flex-end"><button class="del" data-edit-test="'+s.id+'">Edit</button></div></div>';
+      });
+    }
+    el.innerHTML = html;
+    var eb = el.querySelectorAll("button[data-edit-test]");
+    for(var i=0;i<eb.length;i++){
+      eb[i].onclick = (function(b){ return function(){
+        var rec = sessions.filter(function(x){ return String(x.id)===b.dataset.editTest; })[0];
+        if(rec) openModal(rec);
+      }; })(eb[i]);
+    }
+    if(hs.length>=2 && window.Chart){
+      var labels = hs.map(function(s){ return fmtDate(s.date); });
+      charts.testHang = new Chart(document.getElementById("testHangChart"),{
+        type:"line",
+        data:{ labels: labels, datasets:[
+          { label:"Max hang (% BW)", data: hs.map(function(s){ return r1(pctBW(s.bodyweight,s.maxHang)); }),
+            borderColor:"#7B2D3B", backgroundColor:"rgba(123,45,59,0.08)", fill:false, tension:0.2,
+            pointRadius:4, pointHoverRadius:6, pointBackgroundColor:"#7B2D3B", pointBorderColor:"#7B2D3B" },
+          { label:"V5 average", data: hs.map(function(){ return BENCH.hangAvg; }), borderColor:"#3B5B7A",
+            borderDash:[6,4], borderWidth:1.5, pointRadius:0, fill:false },
+          { label:"One SD below", data: hs.map(function(){ return BENCH.hangLow; }), borderColor:"#8A857A",
+            borderDash:[2,3], borderWidth:1.5, pointRadius:0, fill:false }
+        ] },
+        options:{ responsive:true, maintainAspectRatio:false,
+          plugins:{ legend:{ display:true, labels:{ color:tick, boxHeight:2 } } },
+          scales:{ y:{ ticks:{color:tick, callback:function(v){ return v+"%"; }}, grid:{color:grid} },
+                   x:{ ticks:{color:tick,maxRotation:45,autoSkip:true}, grid:{display:false} } } }
+      });
+    }
+    if(rs.length>=2 && window.Chart){
+      charts.testRep = new Chart(document.getElementById("testRepChart"),{
+        type:"bar",
+        data:{ labels: rs.map(function(s){ return fmtDate(s.date); }),
+          datasets:[{ label:"60% repeaters (s)", data: rs.map(function(s){ return s.rep60; }), backgroundColor:"#2F5D3A" }] },
         options:{ responsive:true, maintainAspectRatio:false, plugins:{ legend:{display:false} },
           scales:{ y:{ ticks:{color:tick}, grid:{color:grid}, beginAtZero:true }, x:{ ticks:{color:tick,maxRotation:45,autoSkip:true}, grid:{display:false} } } }
       });
@@ -1584,8 +2356,9 @@
                  secPerRep: lastSub && lastSub.secPerRep!=null ? lastSub.secPerRep : 10 };
       }
     });
-    var recent = sessions.slice().sort(function(a,b){ return a.date<b.date?1:(a.date>b.date?-1:(b.id||0)-(a.id||0)); })[0];
-    if(recent && recent.type!=="SubMax"){
+    var recent = sessions.filter(function(s){ return s.type!=="SubMax" && s.type!=="Test"; })
+      .sort(function(a,b){ return a.date<b.date?1:(a.date>b.date?-1:(b.id||0)-(a.id||0)); })[0];
+    if(recent){
       var clone = JSON.parse(JSON.stringify(recent));
       delete clone.id; delete clone.date; delete clone.notes;
       out.push({
@@ -1626,11 +2399,11 @@
     var tpls = quickTemplates();
 
     var sorted = sessions.slice().sort(function(a,b){ return a.date<b.date?1:(a.date>b.date?-1:(b.id||0)-(a.id||0)); });
-    var shown = showAllRecent ? sorted : sorted.slice(0,6);
+    var shown = showAllRecent ? sorted : sorted.slice(0,4);
 
     var recentHtml = "";
     if(!sorted.length){
-      recentHtml = '<div class="empty">Nothing logged yet. Use a quick-log button above, or tap + for anything else.</div>';
+      recentHtml = '<div class="empty">Nothing logged yet. Start with today\u2019s session above.</div>';
     } else {
       shown.forEach(function(s){
         var meta = TYPES[s.type] || {color:"#999", bg:"#eee", label:s.type};
@@ -1648,28 +2421,13 @@
     }
 
     el.innerHTML =
-      '<div class="hero">'+
-        '<div class="hero-lede">'+
-          (week.length
-            ? 'You’ve trained <strong>'+week.length+' time'+(week.length===1?"":"s")+'</strong> in the last 7 days.'
-            : 'Nothing logged in the last 7 days.')+
-        '</div>'+
-        '<div class="hero-grid">'+
-          '<div class="hero-cell"><div class="hv">'+week.length+deltaHtml+'</div><div class="hl">This week</div></div>'+
-          '<div class="hero-cell"><div class="hv">'+month.length+'</div><div class="hl">30 days</div></div>'+
-          '<div class="hero-cell"><div class="hv">'+(climbsWeek||"—")+'</div><div class="hl">Climbs 7d</div></div>'+
-          '<div class="hero-cell"><div class="hv">'+(lh?lh.weight+'<span class="unit"> kg</span>':"—")+'</div><div class="hl">Hangboard</div></div>'+
-        '</div>'+
-      '</div>'+
+      planLedeHtml()+
+      todayCardHtml()+
+      comingUpHtml()+
+      monthCardHtml()+
 
       '<div class="sec">'+
-        '<div class="sec-head"><span class="sec-title">Consistency</span>'+
-        '<span class="sec-note">'+heat.trained+(heat.trained===1?" day":" days")+' / 12 weeks</span></div>'+
-        heat.html+
-      '</div>'+
-
-      '<div class="sec">'+
-        '<div class="sec-head"><span class="sec-title">Quick log</span>'+
+        '<div class="sec-head"><span class="sec-title">Off-plan logging</span>'+
         (hardest!=null?'<span class="sec-note">hardest 30d &middot; V'+hardest+'</span>':'')+'</div>'+
         '<div class="quick">'+
           tpls.map(function(t,i){
@@ -1684,7 +2442,7 @@
 
       '<div class="sec">'+
         '<div class="sec-head"><span class="sec-title">Recent</span>'+
-        (sorted.length>6?'<button type="button" class="sec-note" id="toggle-recent" style="background:none;border:none;cursor:pointer;font-family:var(--mono)">'+(showAllRecent?"show less":"show all "+sorted.length)+'</button>':'')+
+        (sorted.length>4?'<button type="button" class="sec-note" id="toggle-recent" style="background:none;border:none;cursor:pointer;font-family:var(--mono)">'+(showAllRecent?"show less":"show all "+sorted.length)+'</button>':'')+
         '</div>'+
         recentHtml+
       '</div>';
@@ -1705,6 +2463,8 @@
       }; })(tplBtns[q]);
     }
     document.getElementById("q-other").onclick = function(){ openModal({date:todayStr()}); };
+    bindMonthCard(el);
+    bindToday(el);
     var tr = document.getElementById("toggle-recent");
     if(tr) tr.onclick = function(){ showAllRecent = !showAllRecent; renderHome(); };
 
@@ -1793,6 +2553,7 @@
     if(v==="home") renderHome();
     if(v==="calendar") renderCalendar();
     if(v==="progress") renderProgress();
+    if(v==="plan") renderPlan();
   }
   function switchView(v){
     var tabs = document.querySelectorAll(".tab");
@@ -1800,16 +2561,22 @@
     document.getElementById("view-home").style.display = v==="home"?"":"none";
     document.getElementById("view-calendar").style.display = v==="calendar"?"":"none";
     document.getElementById("view-progress").style.display = v==="progress"?"":"none";
+    document.getElementById("view-plan").style.display = v==="plan"?"":"none";
     if(v==="home") renderHome();
     if(v==="calendar") renderCalendar();
     if(v==="progress") renderProgress();
+    if(v==="plan") renderPlan();
   }
 
   var tabEls = document.querySelectorAll(".tab");
   for(var t=0;t<tabEls.length;t++){
     tabEls[t].onclick = (function(b){ return function(){ switchView(b.dataset.v); }; })(tabEls[t]);
   }
-  document.getElementById("fab-add").onclick = function(){ openModal({date:selectedDate}); };
+  document.getElementById("fab-add").onclick = function(){
+    var onHome = document.querySelector('.tab.on') && document.querySelector('.tab.on').dataset.v==="home";
+    var t = onHome ? nextPlannedType() : null;
+    openModal(onHome ? { date:todayStr(), type:t||undefined } : { date:selectedDate });
+  };
   document.getElementById("open-settings").onclick = openSettings;
 
   if("serviceWorker" in navigator){
