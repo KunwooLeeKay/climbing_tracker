@@ -485,6 +485,10 @@
   .adh-track { position: relative; height: 14px; border-radius: 2px; background: var(--heat-0); overflow: hidden; display: flex; }
   .adh-bar { height: 100%; background: var(--ok-ink); }
   .adh-part { height: 100%; background: var(--warn-ink); opacity: .7; }
+
+  select.num-select { -webkit-appearance: none; appearance: none; padding-right: 30px; font-family: var(--mono); font-variant-numeric: tabular-nums;
+    background-image: linear-gradient(45deg, transparent 50%, var(--muted) 50%), linear-gradient(135deg, var(--muted) 50%, transparent 50%);
+    background-position: calc(100% - 16px) 50%, calc(100% - 11px) 50%; background-size: 5px 5px; background-repeat: no-repeat; }
 </style>
 </head>
 <body>
@@ -1702,6 +1706,71 @@
     return specific;
   }
 
+  /* ---------------- Number fields as dropdowns ----------------
+     Every number input in the log sheet becomes a <select> with the same id,
+     so syncForm and the live test readouts keep working unchanged. A value that
+     isn't on the list (e.g. 15.88 kg from an older log) is added so it's kept. */
+  function numRange(el){
+    var id = el.id || "", cls = el.className || "";
+    if(cls.indexOf("gr-count")!==-1) return [0,30,1];
+    if(id.indexOf("f-band-")===0) return [0,40,1];
+    var R = {
+      "f-bw":[40,120,0.5], "f-weight":[-30,60,0.5], "f-maxhang":[-30,60,0.5], "f-pull2rm":[-30,80,0.5],
+      "f-pu-weight":[-30,60,0.5], "f-rg-weight":[0,200,2.5],
+      "f-sets":[0,12,1], "f-pu-sets":[0,12,1], "f-rg-sets":[0,12,1],
+      "f-pu-reps":[0,30,1], "f-rg-reps":[0,30,1],
+      "f-angle":[0,70,5], "f-cd-duration":[0,120,5], "f-moves":[0,60,1],
+      "f-rep60":[0,400,5], "f-subsec":[0,30,1], "f-subreps":[0,10,1]
+    };
+    return R[id] || [0,50,1];
+  }
+  function fmtNum(v){ return String(Math.round(v*100)/100); }
+  /* last-used values so a new entry starts where you left off */
+  function numDefault(id){
+    if(form.id) return null;
+    var lh = lastOfType("Hangboard", function(s){ return s.weight!=null; });
+    var lw = lastOfType("Weight", function(s){ return !!s.pullups; });
+    var lr = lastOfType("Weight", function(s){ return !!s.regular && s.regular.weight!=null; });
+    if(form.type==="Hangboard"){
+      if(id==="f-weight" && lh) return lh.weight;
+      if(id==="f-sets" && lh && lh.sets!=null) return lh.sets;
+      if(id==="f-subsec") return (lh && lh.secPerRep!=null) ? lh.secPerRep : 10;
+    }
+    if(form.type==="Weight"){
+      if(lw && id==="f-pu-sets" && lw.pullups.sets!=null) return lw.pullups.sets;
+      if(lw && id==="f-pu-reps" && lw.pullups.reps!=null) return lw.pullups.reps;
+      if(lw && id==="f-pu-weight" && lw.pullups.weight!=null) return lw.pullups.weight;
+      if(lr && id==="f-rg-sets" && lr.regular.sets!=null) return lr.regular.sets;
+      if(lr && id==="f-rg-reps" && lr.regular.reps!=null) return lr.regular.reps;
+      if(lr && id==="f-rg-weight") return lr.regular.weight;
+    }
+    return null;
+  }
+  function selectifyNumbers(root){
+    var inputs = root.querySelectorAll('input[type="number"]');
+    for(var i=0;i<inputs.length;i++){
+      var el = inputs[i], r = numRange(el);
+      var cur = el.value;
+      if(cur===""){ var d = numDefault(el.id); if(d!=null) cur = fmtNum(d); }
+      var vals = [];
+      for(var k=0, v=r[0]; v<=r[1]+1e-9; k++, v=r[0]+k*r[2]) vals.push(fmtNum(v));
+      if(cur!=="" && vals.indexOf(fmtNum(parseFloat(cur)))===-1){
+        vals.push(fmtNum(parseFloat(cur)));
+        vals.sort(function(a,b){ return parseFloat(a)-parseFloat(b); });
+      }
+      var sel = document.createElement("select");
+      if(el.id) sel.id = el.id;
+      sel.className = el.className + " num-select";
+      sel.setAttribute("aria-label", el.getAttribute("placeholder") || el.id || "value");
+      var html = '<option value="">\u2014</option>';
+      var curN = cur==="" ? null : fmtNum(parseFloat(cur));
+      vals.forEach(function(v){ html += '<option value="'+v+'"'+(v===curN?' selected':'')+'>'+v+'</option>'; });
+      sel.innerHTML = html;
+      sel.style.cssText = el.style.cssText;
+      el.parentNode.replaceChild(sel, el);
+    }
+  }
+
   function renderModal(){
     var root = document.getElementById("modal-root");
     var isEdit = !!form.id;
@@ -1728,6 +1797,7 @@
           '</div>'+
         '</div>'+
       '</div>';
+    selectifyNumbers(root);
 
     document.getElementById("modal-overlay").addEventListener("click", function(e){
       if(e.target.id==="modal-overlay") closeModal();
@@ -1829,7 +1899,7 @@
       });
       ["f-bw","f-maxhang","f-rep60","f-pull2rm"].forEach(function(id){
         var inp = root.querySelector("#"+id);
-        if(inp) inp.addEventListener("input", function(){ updateTestLive(root); });
+        if(inp){ inp.addEventListener("input", function(){ updateTestLive(root); }); inp.addEventListener("change", function(){ updateTestLive(root); }); }
       });
       updateTestLive(root);
     }
