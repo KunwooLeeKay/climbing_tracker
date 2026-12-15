@@ -1,4 +1,4 @@
-var CACHE = "climbing-log-v4";
+var CACHE = "climbing-log-v5";
 var ASSETS = [
   "./climbing-tracker.html",
   "./manifest.json",
