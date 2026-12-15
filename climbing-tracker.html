@@ -489,6 +489,26 @@
   select.num-select { -webkit-appearance: none; appearance: none; padding-right: 30px; font-family: var(--mono); font-variant-numeric: tabular-nums;
     background-image: linear-gradient(45deg, transparent 50%, var(--muted) 50%), linear-gradient(135deg, var(--muted) 50%, transparent 50%);
     background-position: calc(100% - 16px) 50%, calc(100% - 11px) 50%; background-size: 5px 5px; background-repeat: no-repeat; }
+
+  /* ---- projects ---- */
+  .pj-hint { margin-top: 4px; min-height: 1.5em; }
+  .proj-row { border: 1px solid var(--card-border); border-radius: var(--r-md); padding: 9px; margin-bottom: 8px; }
+  .pj-line { display: flex; gap: 6px; align-items: center; }
+  .pj-line + .pj-line { margin-top: 6px; }
+  .pj-line .pj-name { flex: 1.6; min-width: 0; }
+  .pj-line select.pj-moves { flex: 0 0 78px; }
+  .pj-sent { flex: none; font-size: 11.5px; font-weight: 700; padding: 8px 10px; border-radius: var(--r-sm); border: 1px solid var(--line); background: var(--card); color: var(--muted); cursor: pointer; font-family: inherit; }
+  .pj-sent.on { background: var(--ok-bg); color: var(--ok-ink); border-color: var(--ok-ink); }
+  .pj-photo-line { display: flex; gap: 8px; align-items: center; margin-top: 8px; }
+  .pj-photo-btn { font-size: 12px; font-weight: 700; padding: 8px 12px; border: 1px dashed var(--line); border-radius: var(--r-sm); cursor: pointer; color: var(--ink); }
+  .pj-thumb { width: 56px; height: 56px; object-fit: cover; border-radius: var(--r-sm); border: 1px solid var(--card-border); background: var(--bg); cursor: zoom-in; }
+  .pj-thumb.lg { width: 84px; height: 84px; flex: none; }
+  .pj-thumb.missing { opacity: .35; }
+  .pj-gym { display: flex; gap: 10px; align-items: flex-start; }
+  .pj-spark { display: flex; align-items: flex-end; gap: 3px; height: 34px; }
+  .pj-spark span { flex: 1; max-width: 18px; background: #5B3FA0; border-radius: 2px 2px 0 0; }
+  .photo-zoom { position: fixed; inset: 0; background: rgba(0,0,0,.85); z-index: 80; display: flex; align-items: center; justify-content: center; padding: 16px; }
+  .photo-zoom img { max-width: 100%; max-height: 100%; border-radius: var(--r-md); }
 </style>
 </head>
 <body>
@@ -871,7 +891,7 @@
     var ok = form.fingerOk!==false;
     var html =
       '<div class="note">Tap “What is this?” under any test for how to do it. Rested day, full RAMP warm-up first. Build up the max hang with big jumps while it feels easy, then 1 kg steps, resting 3+ minutes near your max. '+
-      'A hang fails the moment your index finger opens out of the half crimp. Test hangs are 7 s, not the 5 s of your training sessions.</div>'+
+      'A hang fails the moment your index finger opens out of the half crimp. Test hangs are 7 s to failure; your weekly training hangs are 10 s at a load you can hold for every set.</div>'+
       '<div class="field"><label class="lbl">Finger check</label>'+explain("finger")+
       segHtml("f-fingerok", [["yes","Pain-free today"],["no","Not today"]], form.fingerOk===false?"no":(form.fingerOk===true?"yes":null))+
       '</div>'+
@@ -985,14 +1005,14 @@
   }
 
   /* ---------------- Training guides (content) ---------------- */
-  var GUIDES = {"warmup": {"title": "Warm-up", "when": "Every session, 15 to 25 min", "body": "<p>Progressive, from legs to fingers. The warm-up sets the ceiling for the whole session. Build a routine you enjoy and stick to it.</p><ol><li><b>Legs, full range, slowly into end range</b> (about 6 reps each): elevated split squat (front foot raised, lunge into a rock-over position), Cossack squat (side to side), then a wide squat held 20 to 30 s with elbows pushing the knees open. Most climbers skip the lower body; heel hooks need warm hamstrings.</li><li><b>Push, then pull, shoulder blades first:</b> 6 to 10 scapular push-ups on an incline, then push-ups. 6 to 10 scapular shrugs on the bar, then pull-ups.</li><li><b>Static hips</b> if you’re tight: pancake, frog, pigeon, about 30 s each.</li><li><b>Fingers:</b> 20 mm edge, feet on the floor, gradually more weight, then a few full hangs of 5 to 10 s.</li><li><b>Before Monday and Saturday:</b> one hand at a time, feet down, pull on the edge at 80 to 90% effort for up to 3 s. A few reps each hand. Bodyweight hangs alone won’t recruit enough for limit climbing.</li><li><b>Easy climbs with three focuses:</b> skill first (hips and feet, don’t waste this time), then range (high steps, bridging, lowering into positions on down-climbs), then snap (bigger moves and dynos on big holds).</li></ol>"}, "board": {"title": "Limit session", "when": "Monday, any board", "body": "<p>The board strips climbing down to strength and power, and because the problems never change, it’s the best place to measure progress. Moves at your limit can’t be muscled through, so you have to climb them well.</p><ol><li><b>Set an intent before you start:</b> max effort (Monday’s default), volume, tension (keep your feet on), or a specific grip (filter the app for pinches, say).</li><li><b>Warm up thoroughly</b> with extra finger work, then a <b>fixed ramp</b> of 4–6 known board problems, the same every week. Flash them all: push today. Struggle on the last one: shorten the session or switch to volume.</li><li><b>Choose the angle for the goal:</b> less steep for small holds and crimping, steeper for compression and core tension.</li><li><b>Pick 1 to 3 projects:</b> ideally one you might send in about 20 minutes, and one that takes 2 to 3 sessions.</li><li><b>15–20 minute timer per project.</b> That may be only 4–5 quality attempts. Rest 2–3 minutes between attempts, even after trying a single move. Brush the holds.</li><li><b>Stop when power drops.</b> Past that point it’s fatigue without return.</li></ol><p><b>Tracking:</b> log the board, angle, project and best link. With no sends, count moves completed: more than last time is progress. Grades differ between boards and from the gym, so compare each board only with itself.</p><p><b>Progress one thing at a time:</b> intensity, volume or frequency, never all at once. If you add a second board day, keep both sessions unchanged for a couple of weeks. Keep the board session short, high quality and on its own.</p><p><b>Tips:</b> stiff shoes for the small feet. Practise pressing through your feet. Set a stable start position before each move instead of lurching. When a move feels impossible, try a different body position.</p><p><b>New board?</b> The first session is exploratory: feel the holds, climb up through the grades, find your baseline.</p>"}, "maxhang": {"title": "Max hangs", "when": "Wednesday, before the gym", "body": "<p>Builds maximum finger strength, the best single predictor of bouldering grade. Fresh fingers only.</p><ul><li><b>Edge and grip:</b> 20 mm, four-finger half crimp, two arms. No full crimp on the fingerboard.</li><li><b>Work:</b> 10 s hang, 2 to 3 min rest (longer is fine), about 6 working sets at the same load.</li><li><b>Effort:</b> 8 to 9 out of 10. Finish each hang with good form and a little left. Never fail.</li><li><b>Build up first:</b> 4 to 6 easier hangs, from feet on the floor up to your working load.</li><li><b>Form:</b> arms straight or slightly bent. Shoulders engaged at a midpoint, not shrugged up to your ears and not pulled fully down. Abs and glutes tight.</li></ul><p><b>Progress:</b> log the load every session. Add only small increments (1 to 2.5 kg) after a week where every set was clean. Plateaus are normal; tendons adapt much slower than muscle.</p><p>Fewer sets is fine if you’re fatiguing. Rest 10 to 15 min before climbing, and keep the climbing after it moderate.</p>"}, "volume": {"title": "Volume + technique", "when": "Wednesday, after max hangs", "body": "<p><b>Volume is how much you climb; intensity is how hard.</b> Volume is mostly what separates a V5 climber from a V10. Stay below your limit after the hangs.</p><p><b>Mileage</b> on easier grades, or <b>5x3 intervals</b>: 5 boulders, each climbed 3 times, 2.5 min rest between reps, 5 min between boulders, climbing each one better every time. Grow total climbs a little each week.</p><p><b>Pick one or two drills a week:</b></p><ul><li><b>Hip drive:</b> lean out, then drive in and catch the hold when your hips are closest to the wall. Drill: let go with both hands to the next hold.</li><li><b>Exhale on the catch:</b> breathe in before the move, breathe out sharply as you hit the hold to lock in core tension.</li><li><b>Elbows down:</b> shoulder blades down, elbows in, lats on, especially on pinches and compression.</li><li><b>Twisting:</b> hips to the wall, arms straight. Force it on easy climbs.</li><li><b>Heel hooks:</b> point the toe, pull the hip toward the heel. Put them everywhere on easy climbs.</li><li><b>Eliminates and limitations:</b> remove holds, or climb using one leg only.</li><li><b>Repeats:</b> re-climb past hard boulders until they feel easy. Don’t walk away from a sloppy send.</li><li><b>Weak styles:</b> slabs, or whatever you avoid. Think about one thing per attempt.</li></ul>"}, "project": {"title": "Projecting", "when": "Saturday, commercial gym", "body": "<p>Hard climbing on different terrain from the board, five days later.</p><ol><li>Full warm-up including the one-hand pulls and progressive easy climbs.</li><li>Pick 1 or 2 hard boulders. <b>20-minute timer</b> on each, focused, not 28 minutes of chatting.</li><li>Don’t always start from the bottom. Progress on the top moves fuels the hard lower ones.</li><li>Rest well between attempts. Commit to one beta per attempt and try harder before changing it.</li><li>Then easier climbing or a weak style, if you have energy left.</li></ol><p><b>Every few weeks, the comp format instead:</b> 3 hard boulders, 20 minutes working each (1 hour). Then go back and get only 3 attempts on each, within 5 minutes. Not sending is fine; it trains executing under pressure.</p><p>If Monday’s board session felt flat, make Saturday more volume and less projecting.</p>"}, "technique": {"title": "Movement concepts", "when": "Read once, apply always", "body": "<ol><li><b>Direction of pull:</b> pull perpendicular to the best part of the hold, hips toward the wall. This explains laybacks, undercuts (feet high) and gastons (elbow out).</li><li><b>Momentum from the hips:</b> time the move to the dead point, the weightless top of the movement, instead of locking off.</li><li><b>Anticipate the end position:</b> place feet and heels for where you’ll finish. On foot swaps, leave room for the incoming foot.</li><li><b>Triangle base:</b> with one foothold, smear or flag the other foot toward the next hold. Move your feet early so your hands stay inside the base.</li></ol><p><b>Habits:</b> read the holds’ direction from the ground. Don’t shuffle your hands on holds; chalk marks show the good bits. Change speed within a climb: fast through easy or draining sections, precise on technical ones. Vary your grip types.</p>"}, "strength": {"title": "Strength + core", "when": "Thursday, or after Saturday", "body": "<ul><li><b>Weighted pull-ups:</b> 3 to 4 sets of 6 to 8 at about 80% of max, 1 to 2 reps in reserve.</li><li><b>Antagonists:</b> push-ups or shoulder press, plus rotator cuff external rotations.</li><li><b>Core, pick one block:</b><br>Floor: leg tucks, Copenhagen plank, back arch, 8 to 12 reps, 2 to 3 sets.<br>Rings or TRX: prone and supine “I”, 3 to 5 reps, 3 to 4 sets.<br>Bar: hanging knee tucks, L-sit 5 to 15 s, lever tucks 5 to 10 reps, 2 to 3 sets.<br>Stop a set when your form fades.</li></ul><p>A stronger core puts more weight on your feet and less on your fingers. The V5 average 2-rep max pull-up is about 133% of bodyweight.</p>"}, "flex": {"title": "Tempo stretching", "when": "Thursday or after Saturday, 1 to 2 times a week", "body": "<p>Probably the most underrated plateau-breaker: more range means more movement options and less need for finger strength.</p><p><b>Tempo 3-2-2-1:</b> 3 s lowering slowly into the stretch, 2 s holding at end range, 2 s back up, 1 s at the top. The slow lowering and the hold are what build range.</p><ul><li><b>Exercises:</b> butterfly, seated pancake, revolver stretch.</li><li><b>Load:</b> light weights only.</li><li><b>Intensity:</b> a deep, uncomfortable stretch in the muscle, never pain in a joint.</li><li><b>Timing:</b> never before climbing.</li></ul>"}, "fingers": {"title": "Finger care", "when": "Niggle resolved, on watch", "body": "<ul><li>Fingerboard: half crimp or open hand, no full crimp. On the wall, full crimp is fine when it’s the right grip for the hold, just not your default for everything.</li><li>Build any new intense grip gradually rather than cranking it at your limit straight away.</li><li>Never fail hangs. Keep a rest day between hard finger days.</li><li>Don’t cram finger training after a break or a trip.</li><li>If the niggle comes back: train well under the pain threshold, skip max testing, and go back to lighter, longer hangs. Sharp pain, swelling, clicking, or symptoms lasting more than about 2 weeks mean a physio.</li></ul>"}, "testday": {"title": "Monthly test day", "when": "First Wednesday of the month", "body": "<p>Replaces that day’s max hangs. Fresh fingers and a full warm-up first. Use the Monthly Test form; every test has a “What is this?” with full instructions.</p><ol><li>Max hang: 20 mm half crimp, 7 s attempts, building to failure. Failure is your index finger opening out of the half crimp. Rest at least 3 min near your max.</li><li>Long rest, then 60% repeaters (optional).</li><li>2-rep max pull-up (optional).</li><li>Forward bend and pancake.</li><li>Choose the month’s focus.</li></ol><p>Then your normal commercial session, kept easy.</p>"}};
+  var GUIDES = {"warmup": {"title": "Warm-up", "when": "Every session, 15 to 25 min", "body": "<p>Progressive, from legs to fingers. The warm-up sets the ceiling for the whole session. Build a routine you enjoy and stick to it.</p><ol><li><b>Legs, full range, slowly into end range</b> (about 6 reps each): elevated split squat (front foot raised, lunge into a rock-over position), Cossack squat (side to side), then a wide squat held 20 to 30 s with elbows pushing the knees open. Most climbers skip the lower body; heel hooks need warm hamstrings.</li><li><b>Push, then pull, shoulder blades first:</b> 6 to 10 scapular push-ups on an incline, then push-ups. 6 to 10 scapular shrugs on the bar, then pull-ups.</li><li><b>Static hips</b> if you’re tight: pancake, frog, pigeon, about 30 s each.</li><li><b>Fingers:</b> 20 mm edge, feet on the floor, gradually more weight, then a few full hangs of 5 to 10 s.</li><li><b>Before Monday and Saturday:</b> one hand at a time, feet down, pull on the edge at 80 to 90% effort for up to 3 s. A few reps each hand. Bodyweight hangs alone won’t recruit enough for limit climbing.</li><li><b>Easy climbs with three focuses:</b> skill first (hips and feet, don’t waste this time), then range (high steps, bridging, lowering into positions on down-climbs), then snap (bigger moves and dynos on big holds).</li></ol>"}, "board": {"title": "Limit session", "when": "Monday, any board", "body": "<p>The board strips climbing down to strength and power, and because the problems never change, it’s the best place to measure progress. Moves at your limit can’t be muscled through, so you have to climb them well.</p><ol><li><b>Set an intent before you start:</b> max effort (Monday’s default), volume, tension (keep your feet on), or a specific grip (filter the app for pinches, say).</li><li><b>Warm up thoroughly</b> with extra finger work, then a <b>fixed ramp</b> of 4–6 known board problems, the same every week. Flash them all: push today. Struggle on the last one: shorten the session or switch to volume.</li><li><b>Choose the angle for the goal:</b> less steep for small holds and crimping, steeper for compression and core tension.</li><li><b>Pick 1 to 3 projects</b> (see “How hard?” below): one sendable today, one that takes several sessions.</li><li><b>15–20 minute timer per project.</b> That may be only 4–5 quality attempts. Rest 2–3 minutes between attempts, even after trying a single move. Brush the holds.</li><li><b>Stop when power drops.</b> Past that point it’s fatigue without return.</li></ol><p><b>How hard?</b> Pick by moves, not by the number. Each session, aim for <b>one problem at your current grade that you haven’t sent</b> (for you: an unsent V5), which you might send in about 20 minutes of real trying, and <b>one a grade harder</b> (a V6) where you can do most single moves but can’t link them yet, to work over several sessions. If after two sessions you can’t do any single move on a project, it’s too hard for now: swap it. Grades differ between boards, so judge by moves.</p><p><b>Tracking:</b> log each project by name with the moves you completed. With no sends, more moves than last time is progress, and the Progress tab shows each project’s trend. Grades differ between boards and from the gym, so compare each board only with itself.</p><p><b>Progress one thing at a time:</b> intensity, volume or frequency, never all at once. If you add a second board day, keep both sessions unchanged for a couple of weeks. Keep the board session short, high quality and on its own.</p><p><b>Tips:</b> stiff shoes for the small feet. Practise pressing through your feet. Set a stable start position before each move instead of lurching. When a move feels impossible, try a different body position.</p><p><b>New board?</b> The first session is exploratory: feel the holds, climb up through the grades, find your baseline.</p>"}, "maxhang": {"title": "Max hangs", "when": "Wednesday, before the gym", "body": "<p>Builds maximum finger strength, the best single predictor of bouldering grade. Fresh fingers only.</p><ul><li><b>Edge and grip:</b> 20 mm, four-finger half crimp, two arms. No full crimp on the fingerboard.</li><li><b>Work:</b> 10 s hang, 2 to 3 min rest (longer is fine), about 6 working sets at the same load.</li><li><b>Effort:</b> 8 to 9 out of 10. Finish each hang with good form and a little left. Never fail.</li><li><b>Build up first:</b> 4 to 6 easier hangs, from feet on the floor up to your working load.</li><li><b>Form:</b> arms straight or slightly bent. Shoulders engaged at a midpoint, not shrugged up to your ears and not pulled fully down. Abs and glutes tight.</li></ul><p><b>Progress:</b> log the load every session. Add only small increments (1 to 2.5 kg) after a week where every set was clean. Plateaus are normal; tendons adapt much slower than muscle.</p><p>Fewer sets is fine if you’re fatiguing. Rest 10 to 15 min before climbing, and keep the climbing after it moderate.</p>"}, "volume": {"title": "Volume + technique", "when": "Wednesday, after max hangs", "body": "<p><b>Volume is how much you climb; intensity is how hard.</b> Volume is mostly what separates a V5 climber from a V10. Stay below your limit after the hangs.</p><p><b>Mileage</b> on easier grades, or <b>5x3 intervals</b>: 5 boulders, each climbed 3 times, 2.5 min rest between reps, 5 min between boulders, climbing each one better every time. Grow total climbs a little each week.</p><p><b>Pick one or two drills a week:</b></p><ul><li><b>Hip drive:</b> lean out, then drive in and catch the hold when your hips are closest to the wall. Drill: let go with both hands to the next hold.</li><li><b>Exhale on the catch:</b> breathe in before the move, breathe out sharply as you hit the hold to lock in core tension.</li><li><b>Elbows down:</b> shoulder blades down, elbows in, lats on, especially on pinches and compression.</li><li><b>Twisting:</b> hips to the wall, arms straight. Force it on easy climbs.</li><li><b>Heel hooks:</b> point the toe, pull the hip toward the heel. Put them everywhere on easy climbs.</li><li><b>Eliminates and limitations:</b> remove holds, or climb using one leg only.</li><li><b>Repeats:</b> re-climb past hard boulders until they feel easy. Don’t walk away from a sloppy send.</li><li><b>Weak styles:</b> slabs, or whatever you avoid. Think about one thing per attempt.</li></ul>"}, "project": {"title": "Projecting", "when": "Saturday, commercial gym", "body": "<p>Hard climbing on different terrain from the board, five days later.</p><ol><li>Full warm-up including the one-hand pulls and progressive easy climbs.</li><li>Pick 1 or 2 hard boulders: an unsent one at your grade, and one a grade up where you can do some moves. <b>20-minute timer</b> on each, focused, not 28 minutes of chatting.</li><li>Don’t always start from the bottom. Progress on the top moves fuels the hard lower ones.</li><li>Rest well between attempts. Commit to one beta per attempt and try harder before changing it.</li><li>Then easier climbing or a weak style, if you have energy left.</li></ol><p><b>Log each project with a photo</b> so you can find it again before the set changes.</p><p><b>Every few weeks, the comp format instead:</b> 3 hard boulders, 20 minutes working each (1 hour). Then go back and get only 3 attempts on each, within 5 minutes. Not sending is fine; it trains executing under pressure.</p><p>If Monday’s board session felt flat, make Saturday more volume and less projecting.</p>"}, "technique": {"title": "Movement concepts", "when": "Read once, apply always", "body": "<ol><li><b>Direction of pull:</b> pull perpendicular to the best part of the hold, hips toward the wall. This explains laybacks, undercuts (feet high) and gastons (elbow out).</li><li><b>Momentum from the hips:</b> time the move to the dead point, the weightless top of the movement, instead of locking off.</li><li><b>Anticipate the end position:</b> place feet and heels for where you’ll finish. On foot swaps, leave room for the incoming foot.</li><li><b>Triangle base:</b> with one foothold, smear or flag the other foot toward the next hold. Move your feet early so your hands stay inside the base.</li></ol><p><b>Habits:</b> read the holds’ direction from the ground. Don’t shuffle your hands on holds; chalk marks show the good bits. Change speed within a climb: fast through easy or draining sections, precise on technical ones. Vary your grip types.</p>"}, "strength": {"title": "Strength + core", "when": "Thursday, or after Saturday", "body": "<ul><li><b>Weighted pull-ups:</b> 3 to 4 sets of 6 to 8 at about 80% of max, 1 to 2 reps in reserve.</li><li><b>Antagonists:</b> push-ups or shoulder press, plus rotator cuff external rotations.</li><li><b>Core, pick one block:</b><br>Floor: leg tucks, Copenhagen plank, back arch, 8 to 12 reps, 2 to 3 sets.<br>Rings or TRX: prone and supine “I”, 3 to 5 reps, 3 to 4 sets.<br>Bar: hanging knee tucks, L-sit 5 to 15 s, lever tucks 5 to 10 reps, 2 to 3 sets.<br>Stop a set when your form fades.</li></ul><p>A stronger core puts more weight on your feet and less on your fingers. The V5 average 2-rep max pull-up is about 133% of bodyweight.</p>"}, "flex": {"title": "Tempo stretching", "when": "Thursday or after Saturday, 1 to 2 times a week", "body": "<p>Probably the most underrated plateau-breaker: more range means more movement options and less need for finger strength.</p><p><b>Tempo 3-2-2-1:</b> 3 s lowering slowly into the stretch, 2 s holding at end range, 2 s back up, 1 s at the top. The slow lowering and the hold are what build range.</p><ul><li><b>Exercises:</b> butterfly, seated pancake, revolver stretch.</li><li><b>Load:</b> light weights only.</li><li><b>Intensity:</b> a deep, uncomfortable stretch in the muscle, never pain in a joint.</li><li><b>Timing:</b> never before climbing.</li></ul>"}, "fingers": {"title": "Finger care", "when": "Niggle resolved, on watch", "body": "<ul><li>Fingerboard: half crimp or open hand, no full crimp. On the wall, full crimp is fine when it’s the right grip for the hold, just not your default for everything.</li><li>Build any new intense grip gradually rather than cranking it at your limit straight away.</li><li>Never fail hangs. Keep a rest day between hard finger days.</li><li>Don’t cram finger training after a break or a trip.</li><li>If the niggle comes back: train well under the pain threshold, skip max testing, and go back to lighter, longer hangs. Sharp pain, swelling, clicking, or symptoms lasting more than about 2 weeks mean a physio.</li></ul>"}, "testday": {"title": "Monthly test day", "when": "First Wednesday of the month", "body": "<p>Replaces that day’s max hangs. Fresh fingers and a full warm-up first. Use the Monthly Test form; every test has a “What is this?” with full instructions.</p><ol><li>Max hang: 20 mm half crimp, 7 s attempts, building to failure. Failure is your index finger opening out of the half crimp. Rest at least 3 min near your max.</li><li>Long rest, then 60% repeaters (optional).</li><li>2-rep max pull-up (optional).</li><li>Forward bend and pancake.</li><li>Choose the month’s focus.</li></ol><p>Then your normal commercial session, kept easy.</p>"}};
   var GUIDE_ORDER = ["warmup", "board", "maxhang", "volume", "project", "technique", "strength", "flex", "fingers", "testday"];
-  var TEST_HELP = {"finger": "<p>Max testing loads your tendons and pulleys about as hard as anything you do. The Lattice coach in the video only tested once he’d been pain-free for a while. If anything in a finger hurts today, skip the finger tests and test later in the month.</p>", "bw": "<p>Strength is compared relative to bodyweight, so weigh yourself on the day you test. Every % in this app is (bodyweight + added kg) ÷ bodyweight.</p>", "maxhang": "<p><b>What it measures:</b> the most load your fingers can hold, relative to bodyweight. It’s the single best predictor of climbing grade in Lattice’s data, especially for bouldering.</p><p><b>How:</b></p><ol><li>After a full warm-up, hang a 20 mm edge with both hands in a half crimp (middle finger joints bent about 90°, thumb off).</li><li>Each attempt is a 7 s hang, Lattice\u2019s test duration. The benchmarks below come from 7 s hangs, so a shorter hang would flatter you. (Your weekly max hang sessions use 5 s; that\u2019s training, not testing.)</li><li>Start with feet on the floor, then bodyweight. While it feels easy, add big jumps (10 to 15 kg). As it gets hard, shrink the jumps, down to 1 kg near your limit.</li><li>Rest about 1 min early on, building to at least 3 min near max.</li><li><b>A hang fails the moment your index finger opens out of the half crimp</b>, or you can’t hold the time. This is a form rule and an injury rule: loaded tendons sliding through the pulleys is risky. Feet down immediately.</li><li>If a failed attempt was close and you feel safe, one more try is fine. If you’ve been going a long time, stop.</li></ol><p><b>Log:</b> the heaviest <i>clean</i> hang as kg added (negative if you used a pulley to take weight off).</p><p><b>Benchmarks (V5, male):</b> about 132% average; under 114% means finger strength is very likely limiting you. Women need about 10% less. These describe a group; they don’t decide what you can climb.</p>", "rep60": "<p><b>What it measures:</b> forearm endurance (power endurance). Lattice found the 60% result predicts your whole endurance profile well.</p><p><b>How:</b> after a long rest following the max hang (or on another day), hang 60% of your max total load, which the app calculates for you once you enter the max hang. If that’s less than your bodyweight, take weight off with a pulley or similar. Then do repeaters on the same 20 mm half crimp: 7 s on, 3 s off, until you can’t complete a hang or your grip opens.</p><p><b>Log:</b> total time to failure in seconds.</p><p>For a boulderer this matters less than max strength. Track the trend rather than chasing a number.</p>", "pull2rm": "<p><b>What it measures:</b> pulling strength, the second big predictor after fingers.</p><p><b>How:</b> after the warm-up, do sets of 2 strict pull-ups (dead hang at the bottom, chin clearly over the bar, no kipping), adding weight in small jumps with about 3 min rest, until you can’t complete 2 clean reps.</p><p><b>Log:</b> the heaviest added weight you did 2 clean reps with. V5 average is about 133% of bodyweight (male), 130% (female).</p>", "fwd": "<p><b>What it measures:</b> posterior chain flexibility (hamstrings, back). Do it warm.</p><p><b>How:</b> stand with feet together, legs straight, and fold forward as far as you can without bending your knees.</p><p><b>Rate it:</b> Poor = fingertips don’t reach the floor. OK = fingertips or knuckles reach. Good = palms flat on the floor.</p>", "pancake": "<p><b>What it measures:</b> hip flexibility for wide feet and high steps, plus hamstrings.</p><p><b>How:</b> sit with legs straight and spread as wide as is comfortable, then fold forward with a flat back, leading with your chest.</p><p><b>Rate it:</b> Poor = torso stays mostly upright. OK = you fold partway, elbows or forearms toward the floor. Good = chest close to the floor.</p><p>Lattice compares you to reference photos; these levels are a simple stand-in, so rate yourself the same way each month.</p>"};
+  var TEST_HELP = {"finger": "<p>Max testing loads your tendons and pulleys about as hard as anything you do. The Lattice coach in the video only tested once he’d been pain-free for a while. If anything in a finger hurts today, skip the finger tests and test later in the month.</p>", "bw": "<p>Strength is compared relative to bodyweight, so weigh yourself on the day you test. Every % in this app is (bodyweight + added kg) ÷ bodyweight.</p>", "maxhang": "<p><b>What it measures:</b> the most load your fingers can hold, relative to bodyweight. It’s the single best predictor of climbing grade in Lattice’s data, especially for bouldering.</p><p><b>How:</b></p><ol><li>After a full warm-up, hang a 20 mm edge with both hands in a half crimp (middle finger joints bent about 90°, thumb off).</li><li>Each attempt is a 7 s hang, Lattice’s test duration. The benchmarks below come from 7 s hangs, so a shorter hang would flatter you. (Your weekly max hang sessions use 10 s at a lighter, repeatable load; that’s training, not testing.)</li><li>Start with feet on the floor, then bodyweight. While it feels easy, add big jumps (10 to 15 kg). As it gets hard, shrink the jumps, down to 1 kg near your limit.</li><li>Rest about 1 min early on, building to at least 3 min near max.</li><li><b>A hang fails the moment your index finger opens out of the half crimp</b>, or you can’t hold the time. This is a form rule and an injury rule: loaded tendons sliding through the pulleys is risky. Feet down immediately.</li><li>If a failed attempt was close and you feel safe, one more try is fine. If you’ve been going a long time, stop.</li></ol><p><b>Log:</b> the heaviest <i>clean</i> hang as kg added (negative if you used a pulley to take weight off).</p><p><b>Benchmarks (V5, male):</b> about 132% average; under 114% means finger strength is very likely limiting you. Women need about 10% less. These describe a group; they don’t decide what you can climb.</p>", "rep60": "<p><b>What it measures:</b> forearm endurance (power endurance). Lattice found the 60% result predicts your whole endurance profile well.</p><p><b>How:</b> after a long rest following the max hang (or on another day), hang 60% of your max total load, which the app calculates for you once you enter the max hang. If that’s less than your bodyweight, take weight off with a pulley or similar. Then do repeaters on the same 20 mm half crimp: 7 s on, 3 s off, until you can’t complete a hang or your grip opens.</p><p><b>Log:</b> total time to failure in seconds.</p><p>For a boulderer this matters less than max strength. Track the trend rather than chasing a number.</p>", "pull2rm": "<p><b>What it measures:</b> pulling strength, the second big predictor after fingers.</p><p><b>How:</b> after the warm-up, do sets of 2 strict pull-ups (dead hang at the bottom, chin clearly over the bar, no kipping), adding weight in small jumps with about 3 min rest, until you can’t complete 2 clean reps.</p><p><b>Log:</b> the heaviest added weight you did 2 clean reps with. V5 average is about 133% of bodyweight (male), 130% (female).</p>", "fwd": "<p><b>What it measures:</b> posterior chain flexibility (hamstrings, back). Do it warm.</p><p><b>How:</b> stand with feet together, legs straight, and fold forward as far as you can without bending your knees.</p><p><b>Rate it:</b> Poor = fingertips don’t reach the floor. OK = fingertips or knuckles reach. Good = palms flat on the floor.</p>", "pancake": "<p><b>What it measures:</b> hip flexibility for wide feet and high steps, plus hamstrings.</p><p><b>How:</b> sit with legs straight and spread as wide as is comfortable, then fold forward with a flat back, leading with your chest.</p><p><b>Rate it:</b> Poor = torso stays mostly upright. OK = you fold partway, elbows or forearms toward the floor. Good = chest close to the floor.</p><p>Lattice compares you to reference photos; these levels are a simple stand-in, so rate yourself the same way each month.</p>"};
   var FOCUS_GUIDE = {"Fingers": ["maxhang", "Max hangs are the priority. Keep Wednesday’s hangs on fresh fingers, log every load, and add small increments only after a week where every set was clean. On the wall, deliberately use the half crimp you’re building."], "Board": ["board", "Your fingers are strong for your grade, so turn strength into power. Make Monday’s limit session the hardest of your week and hangboard just to maintain. Start training grips specific to what you climb, like pinches or slopers."], "Pulling": ["strength", "Don’t skip Thursday (or post-Saturday) strength: weighted pull-ups, 3 to 4 sets of 6 to 8 at about 80%, 1 to 2 reps in reserve, plus antagonist and rotator cuff work."], "Volume": ["volume", "Climb more. Grow Wednesday’s climb count every week and use 5x3 intervals. Keep Saturday closer to volume than projecting this month."], "Flex": ["flex", "Tempo stretching twice a week (Thursday and after Saturday): butterfly, seated pancake, revolver at a 3-2-2-1 tempo. Keep the leg work in every warm-up."]};
   var TYPE_GUIDE = { Hangboard:"maxhang", Kilter:"board", Commercial:"volume", Weight:"strength", Test:"testday" };
 
   /* ---------------- Weekly plan: the app follows this ---------------- */
-  var PLAN = {"1": {"short": "Board", "title": "Board limit session", "kind": "train", "note": "Hardest climbing of the week, on whichever board you have (Kilter, Tension, other).", "items": [{"type": "Kilter", "label": "Limit session", "guide": "board"}], "steps": ["Set the intent: max effort, unless the plan says otherwise", "Warm-up with legs, push/pull and the one-hand pulls (3 s at 80–90%)", "Your fixed board ramp: the same 4–6 known problems every week", "1–3 projects, 15–20 min timer each; rest 2–3 min even after a single move", "Stop when power drops", "Log the board, angle, project and best link (or moves completed)"]}, "2": {"short": "Rest", "title": "Rest", "kind": "rest", "note": "Recovery before Wednesday’s max hangs.", "items": [], "steps": []}, "3": {"short": "Hang+Gym", "title": "Max hangs, then commercial gym", "kind": "train", "note": "Strength first on fresh fingers, then mileage and technique.", "items": [{"type": "Hangboard", "label": "Max hangs", "guide": "maxhang"}, {"type": "Commercial", "label": "Volume + technique", "guide": "volume"}], "steps": ["Full warm-up", "Max hangs: 20 mm half crimp, 10 s, 2–3 min rest, about 6 sets at 8–9/10", "Log the load; rest 10–15 min", "Climb below your limit: mileage or 5x3 intervals", "One or two technique drills (see the guide)", "Grow total climbs a little each week"]}, "4": {"short": "Str", "title": "Strength + core (optional)", "kind": "optional", "note": "Light on the fingers. If you skip it, do it after Saturday’s session.", "items": [{"type": "Weight", "label": "Strength + core", "guide": "strength"}], "steps": ["Weighted pull-ups: 3–4 × 6–8 at about 80%, 1–2 reps in reserve", "Push-ups or shoulder press, rotator cuff external rotations", "One core block (floor, rings or bar)", "Tempo stretching: butterfly, seated pancake, revolver"]}, "5": {"short": "Rest", "title": "Rest", "kind": "rest", "note": "Fresh for Saturday’s projecting.", "items": [], "steps": []}, "6": {"short": "Project", "title": "Commercial projecting", "kind": "train", "note": "Hard moves on varied terrain.", "items": [{"type": "Commercial", "label": "Projecting", "guide": "project"}], "steps": ["Full warm-up with the one-hand pulls", "1–2 hard boulders, 20 min timer each", "Don’t always start from the bottom; commit to one beta per attempt", "Every few weeks: comp format (3 × 20 min working, then 3 attempts each in 5 min)", "Then easier climbing or a weak style", "Strength + stretching after, if Thursday was skipped"]}, "0": {"short": "Rest", "title": "Rest", "kind": "rest", "note": "Fresh for Monday’s board.", "items": [], "steps": []}};
+  var PLAN = {"1": {"short": "Board", "title": "Board limit session", "kind": "train", "note": "Hardest climbing of the week, on whichever board you have (Kilter, Tension, other).", "items": [{"type": "Kilter", "label": "Limit session", "guide": "board"}], "steps": ["Set the intent: max effort, unless the plan says otherwise", "Warm-up with legs, push/pull and the one-hand pulls (3 s at 80–90%)", "Your fixed board ramp: the same 4–6 known problems every week", "Projects: one unsent problem at your grade, one a grade up where you can do some moves", "15–20 min timer each; rest 2–3 min even after a single move", "Stop when power drops; log each project with moves completed"]}, "2": {"short": "Rest", "title": "Rest", "kind": "rest", "note": "Recovery before Wednesday’s max hangs.", "items": [], "steps": []}, "3": {"short": "Hang+Gym", "title": "Max hangs, then commercial gym", "kind": "train", "note": "Strength first on fresh fingers, then mileage and technique.", "items": [{"type": "Hangboard", "label": "Max hangs", "guide": "maxhang"}, {"type": "Commercial", "label": "Volume + technique", "guide": "volume"}], "steps": ["Full warm-up", "Max hangs: 20 mm half crimp, 10 s, 2–3 min rest, about 6 sets at 8–9/10", "Log the load; rest 10–15 min", "Climb below your limit: mileage or 5x3 intervals", "One or two technique drills (see the guide)", "Grow total climbs a little each week"]}, "4": {"short": "Str", "title": "Strength + core (optional)", "kind": "optional", "note": "Light on the fingers. If you skip it, do it after Saturday’s session.", "items": [{"type": "Weight", "label": "Strength + core", "guide": "strength"}], "steps": ["Weighted pull-ups: 3–4 × 6–8 at about 80%, 1–2 reps in reserve", "Push-ups or shoulder press, rotator cuff external rotations", "One core block (floor, rings or bar)", "Tempo stretching: butterfly, seated pancake, revolver"]}, "5": {"short": "Rest", "title": "Rest", "kind": "rest", "note": "Fresh for Saturday’s projecting.", "items": [], "steps": []}, "6": {"short": "Project", "title": "Commercial projecting", "kind": "train", "note": "Hard moves on varied terrain.", "items": [{"type": "Commercial", "label": "Projecting", "guide": "project"}], "steps": ["Full warm-up with the one-hand pulls", "1–2 hard boulders on a 20 min timer: an unsent one at your grade, one a grade up", "Don’t always start from the bottom; commit to one beta per attempt", "Every few weeks: comp format (3 × 20 min working, then 3 attempts each in 5 min)", "Then easier climbing or a weak style", "Strength + stretching after, if Thursday was skipped", "Log each project with a photo"]}, "0": {"short": "Rest", "title": "Rest", "kind": "rest", "note": "Fresh for Monday’s board.", "items": [], "steps": []}};
   var DOW_SHORT = ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
 
   function planFor(ds){
@@ -1493,6 +1513,7 @@
       form = JSON.parse(JSON.stringify(existing));
       if(!form.climbs) form.climbs = [];
       if(!form.components) form.components = [];
+      if(!form.projects && form.project) form.projects = [{ name:form.project, progress:form.progress }];
     } else {
       form = blankForm(existing && existing.date);
       if(existing && existing.type) form.type = existing.type;
@@ -1532,6 +1553,20 @@
     if((tn=numOrNull(g("f-pull2rm")))!==undefined) form.pull2rm = tn;
     if(g("f-goal")!==undefined) form.goal = g("f-goal");
     /* only store project fields when filled, so re-saving an old record never adds keys */
+    var prow = root.querySelectorAll(".proj-row");
+    if(prow.length || root.querySelector("#add-project")){
+      var list = [];
+      for(var pi=0; pi<prow.length; pi++){
+        var r = prow[pi], old = (form.projects||[])[parseInt(r.dataset.idx,10)] || {};
+        var o = { name:(r.querySelector(".pj-name")||{}).value || "" };
+        var mvEl = r.querySelector(".pj-moves"); if(mvEl && mvEl.value!=="") o.moves = parseInt(mvEl.value,10);
+        var prEl = r.querySelector(".pj-progress"); if(prEl && prEl.value.trim()) o.progress = prEl.value.trim();
+        if(old.sent) o.sent = true;
+        if(old.photo) o.photo = old.photo;
+        list.push(o);
+      }
+      form.projects = list;
+    }
     if(g("f-project")!==undefined){ var pj = g("f-project").trim(); if(pj) form.project = pj; else delete form.project; }
     if(g("f-progress")!==undefined){ var pgv = g("f-progress").trim(); if(pgv) form.progress = pgv; else delete form.progress; }
 
@@ -1591,16 +1626,172 @@
       '</div></div>';
   }
 
-  function projectFieldsHtml(){
-    var last = lastOfType(form.type, function(s){ return s.project && s.id!==form.id; });
-    return '<div class="field"><label class="lbl">Limit project (optional)</label>'+
-      '<div style="display:flex;gap:8px">'+
-      '<input type="text" id="f-project" placeholder="problem name" value="'+(form.project?esc(form.project):"")+'">'+
-      '<input type="text" id="f-progress" placeholder="best link, e.g. moves 2\u20135" value="'+(form.progress?esc(form.progress):"")+'"></div>'+
-      '<div class="hint">'+(last?'Last project: '+esc(last.project)+(last.progress?', best: '+esc(last.progress):'')+' ('+fmtDate(last.date)+')':'Log the problem and your best link so progress shows week to week.')+'</div></div>';
+  /* ---------------- Projects (many per session) ----------------
+     s.projects = [{ name, moves (board), progress (gym note), sent, photo (gym photo id) }].
+     Older sessions stored one project as s.project / s.progress; projectsOf() reads both. */
+  function projectsOf(s){
+    if(s.projects && s.projects.length) return s.projects;
+    if(s.project) return [{ name:s.project, progress:s.progress }];
+    return [];
+  }
+  function projKey(name){ return String(name||"").trim().toLowerCase(); }
+  /* every logged entry of one project, oldest first */
+  function projectHistory(kind, name, board){
+    var out = [], k = projKey(name);
+    sessions.forEach(function(s){
+      if(kind==="board" ? s.type!=="Kilter" : s.type!=="Commercial") return;
+      if(kind==="board" && board && boardOf(s)!==board) return;
+      projectsOf(s).forEach(function(p){ if(projKey(p.name)===k) out.push({ s:s, p:p }); });
+    });
+    out.sort(function(a,b){ return a.s.date<b.s.date?-1:(a.s.date>b.s.date?1:(a.s.id||0)-(b.s.id||0)); });
+    return out;
+  }
+  /* project names seen before (unsent first, most recent first) for the name suggestions */
+  function knownProjects(kind, board){
+    var seen = {}, list = [];
+    sessions.slice().sort(function(a,b){ return a.date<b.date?1:-1; }).forEach(function(s){
+      if(kind==="board" ? (s.type!=="Kilter" || (board && boardOf(s)!==board)) : s.type!=="Commercial") return;
+      projectsOf(s).forEach(function(p){
+        var k = projKey(p.name); if(!k || seen[k]) return;
+        seen[k] = true;
+        var h = projectHistory(kind, p.name, kind==="board"?board:null);
+        list.push({ name:p.name, sent:h.some(function(x){ return x.p.sent; }), last:h[h.length-1] });
+      });
+    });
+    return list.filter(function(x){ return !x.sent; }).concat(list.filter(function(x){ return x.sent; }));
+  }
+  function latestPhotoFor(name){
+    var h = projectHistory("gym", name), ph = null;
+    h.forEach(function(x){ if(x.p.photo) ph = x.p.photo; });
+    return ph;
+  }
+
+  /* ---- photo storage: IndexedDB on this device, optional copy in the GitHub data repo ---- */
+  var _photoDB = null, _photoURLs = {};
+  function photoDB(){
+    return new Promise(function(res, rej){
+      if(_photoDB) return res(_photoDB);
+      var r = indexedDB.open("climbing-photos", 1);
+      r.onupgradeneeded = function(){ r.result.createObjectStore("photos"); };
+      r.onsuccess = function(){ _photoDB = r.result; res(_photoDB); };
+      r.onerror = function(){ rej(r.error); };
+    });
+  }
+  function putPhoto(id, blob){
+    return photoDB().then(function(db){ return new Promise(function(res, rej){
+      var tx = db.transaction("photos","readwrite"); tx.objectStore("photos").put(blob, id);
+      tx.oncomplete = function(){ res(); }; tx.onerror = function(){ rej(tx.error); };
+    }); });
+  }
+  function getPhoto(id){
+    return photoDB().then(function(db){ return new Promise(function(res){
+      var rq = db.transaction("photos","readonly").objectStore("photos").get(id);
+      rq.onsuccess = function(){ res(rq.result || null); }; rq.onerror = function(){ res(null); };
+    }); }).catch(function(){ return null; });
+  }
+  function photoApiUrl(cfg, id){ return "https://api.github.com/repos/"+cfg.repo+"/contents/photos/"+id+".jpg"; }
+  function blobToB64(blob){
+    return new Promise(function(res){ var fr = new FileReader(); fr.onload = function(){ res(String(fr.result).split(",")[1]); }; fr.readAsDataURL(blob); });
+  }
+  function uploadPhoto(id, blob){
+    var cfg = loadSyncCfg(); if(!cfg.repo || !cfg.token) return;
+    blobToB64(blob).then(function(b64){
+      return fetch(photoApiUrl(cfg,id), { method:"PUT",
+        headers: Object.assign({ "Content-Type":"application/json" }, ghHeaders(cfg)),
+        body: JSON.stringify({ message:"Add project photo "+id, content:b64 }) });
+    }).catch(function(){});
+  }
+  function fetchPhotoFromGitHub(id){
+    var cfg = loadSyncCfg(); if(!cfg.repo || !cfg.token) return Promise.resolve(null);
+    return fetch(photoApiUrl(cfg,id), { headers: ghHeaders(cfg), cache:"no-store" }).then(function(r){
+      if(!r.ok) return null;
+      return r.json().then(function(j){
+        var bin = atob(String(j.content||"").replace(/\n/g,"")), arr = new Uint8Array(bin.length);
+        for(var i=0;i<bin.length;i++) arr[i] = bin.charCodeAt(i);
+        var blob = new Blob([arr], { type:"image/jpeg" });
+        return putPhoto(id, blob).then(function(){ return blob; });
+      });
+    }).catch(function(){ return null; });
+  }
+  function photoURL(id){
+    if(_photoURLs[id]) return Promise.resolve(_photoURLs[id]);
+    return getPhoto(id).then(function(b){ return b || fetchPhotoFromGitHub(id); }).then(function(b){
+      if(!b) return null;
+      _photoURLs[id] = URL.createObjectURL(b); return _photoURLs[id];
+    });
+  }
+  /* fill every <img data-photo="id"> under root */
+  function hydratePhotos(root){
+    var imgs = (root||document).querySelectorAll("img[data-photo]");
+    for(var i=0;i<imgs.length;i++){
+      (function(img){
+        photoURL(img.dataset.photo).then(function(u){
+          if(u){ img.src = u; img.classList.remove("missing"); } else { img.classList.add("missing"); img.alt = "photo not on this device"; }
+        });
+      })(imgs[i]);
+    }
+  }
+  /* shrink a camera photo to max 1280 px JPEG before storing */
+  function processPhoto(file){
+    return new Promise(function(res, rej){
+      var url = URL.createObjectURL(file), im = new Image();
+      im.onload = function(){
+        var s = Math.min(1, 1280/Math.max(im.width, im.height));
+        var c = document.createElement("canvas"); c.width = Math.round(im.width*s); c.height = Math.round(im.height*s);
+        c.getContext("2d").drawImage(im, 0, 0, c.width, c.height);
+        URL.revokeObjectURL(url);
+        c.toBlob(function(b){ b ? res(b) : rej(new Error("encode failed")); }, "image/jpeg", 0.78);
+      };
+      im.onerror = function(){ URL.revokeObjectURL(url); rej(new Error("not an image")); };
+      im.src = url;
+    });
+  }
+
+  function projectRowsHtml(kind){
+    var board = kind==="board" ? (form.board || (form.id ? "Kilter" : lastBoard())) : null;
+    var rows = form.projects || [];
+    var known = knownProjects(kind, board);
+    var dl = '<datalist id="proj-names">'+known.map(function(k){ return '<option value="'+esc(k.name)+'">'+(k.sent?"sent":"")+'</option>'; }).join("")+'</datalist>';
+    var html = rows.map(function(p, idx){
+      var h = p.name ? projectHistory(kind, p.name, board).filter(function(x){ return x.s.id!==form.id; }) : [];
+      var last = h[h.length-1];
+      var lastTxt = last ? ("Last: "+(kind==="board" ? (last.p.moves!=null?last.p.moves+" moves":"no moves logged") : (last.p.progress?esc(last.p.progress):"no note"))+
+        (last.p.sent?", sent":"")+" ("+fmtDate(last.s.date).replace(/, \d{4}$/,"")+", "+h.length+" session"+(h.length===1?"":"s")+")") : (p.name?"New project":"");
+      var prevPhoto = (kind==="gym" && !p.photo && p.name) ? latestPhotoFor(p.name) : null;
+      var ph = p.photo || prevPhoto;
+      return '<div class="proj-row" data-idx="'+idx+'"'+(p.photo?' data-photo="'+esc(p.photo)+'"':'')+'>'+
+        '<div class="pj-line">'+
+          '<input type="text" class="pj-name" list="proj-names" placeholder="project name'+(kind==="gym"?" (e.g. orange cave)":"")+'" value="'+esc(p.name||"")+'">'+
+          (kind==="board" ? '<input type="number" class="pj-moves" min="0" step="1" placeholder="moves" value="'+(p.moves!=null?esc(p.moves):"")+'">' : '')+
+          '<button type="button" class="pj-sent'+(p.sent?" on":"")+'" data-idx="'+idx+'" aria-pressed="'+(p.sent?"true":"false")+'">Sent</button>'+
+          '<button type="button" class="gr-remove pj-remove" data-idx="'+idx+'" aria-label="Remove project">\u2715</button>'+
+        '</div>'+
+        (kind==="gym" ?
+          '<div class="pj-line">'+
+            '<input type="text" class="pj-progress" placeholder="best link or note, e.g. crux done, fell at top" value="'+esc(p.progress||"")+'">'+
+          '</div>'+
+          '<div class="pj-photo-line">'+
+            (ph ? '<img class="pj-thumb" data-photo="'+esc(ph)+'" alt="project photo">' : '')+
+            '<label class="pj-photo-btn">'+(p.photo?"Retake photo":(prevPhoto?"New photo":"Add photo"))+
+              '<input type="file" accept="image/*" capture="environment" class="pj-file" data-idx="'+idx+'" hidden></label>'+
+            (prevPhoto && !p.photo ? '<span class="hint" style="margin:0">earlier photo</span>' : '')+
+          '</div>' : '')+
+        '<div class="hint pj-hint">'+lastTxt+'</div>'+
+      '</div>';
+    }).join("");
+    return '<div class="field"><label class="lbl">'+(kind==="board"?"Projects (moves completed on each)":"Projects")+'</label>'+
+      dl+html+
+      '<button type="button" class="add-grade-btn" id="add-project">+ Add project</button>'+
+      '<div class="hint">'+(kind==="board"
+        ? "Use the same name each session to track progress. Suggestions show your unsent projects on this board."
+        : "Add a photo so you can find it again before the set changes.")+'</div></div>';
   }
   function projSuffix(s){
-    return s.project ? " \u00b7 project: "+esc(s.project)+(s.progress?" ("+esc(s.progress)+")":"") : "";
+    var ps = projectsOf(s);
+    if(!ps.length) return "";
+    return " \u00b7 projects: "+ps.map(function(p){
+      return esc(p.name)+(p.moves!=null?" "+p.moves+" moves":"")+(p.progress?" ("+esc(p.progress)+")":"")+(p.sent?" \u2713 sent":"")+(p.photo?" [photo]":"");
+    }).join(", ");
   }
 
   function typeFieldsHtml(){
@@ -1647,10 +1838,7 @@
         '<div class="field"><label class="lbl">Climbs by grade</label>'+
         '<div id="grade-rows">'+gradeRowsHtml(form.climbs||[], KILTER_GRADES)+'</div>'+
         '<button type="button" class="add-grade-btn" id="add-grade">+ Add grade</button></div>'+
-        '<div class="field"><label class="lbl">Moves completed on projects (optional)</label>'+
-        '<input type="number" step="1" min="0" id="f-moves" placeholder="e.g. 12" value="'+(form.moves!=null?esc(form.moves):"")+'">'+
-        '<div class="hint">With no sends, more moves than last time is still progress.</div></div>'+
-        projectFieldsHtml();
+        projectRowsHtml("board");
     } else if(form.type==="Commercial"){
       var bc = form.bandCounts || {};
       specific =
@@ -1663,7 +1851,7 @@
             '<input type="number" min="0" step="1" id="f-band-'+b+'" placeholder="0" value="'+(bc[b]!=null?esc(bc[b]):"")+'"></div>';
         }).join("")+
         '</div></div>'+
-        projectFieldsHtml();
+        projectRowsHtml("gym");
     } else if(form.type==="Weight"){
       var comps = form.components || [];
       var compButtons = WEIGHT_COMPONENTS.map(function(c){
@@ -1713,6 +1901,7 @@
   function numRange(el){
     var id = el.id || "", cls = el.className || "";
     if(cls.indexOf("gr-count")!==-1) return [0,30,1];
+    if(cls.indexOf("pj-moves")!==-1) return [0,40,1];
     if(id.indexOf("f-band-")===0) return [0,40,1];
     var R = {
       "f-bw":[40,120,0.5], "f-weight":[-30,60,0.5], "f-maxhang":[-30,60,0.5], "f-pull2rm":[-30,80,0.5],
@@ -1798,6 +1987,7 @@
         '</div>'+
       '</div>';
     selectifyNumbers(root);
+    hydratePhotos(root);
 
     document.getElementById("modal-overlay").addEventListener("click", function(e){
       if(e.target.id==="modal-overlay") closeModal();
@@ -1870,6 +2060,36 @@
         renderModal();
       }; })(grRemoves[r]);
     }
+    var addPj = root.querySelector("#add-project");
+    if(addPj) addPj.onclick = function(){ syncForm(root); form.projects = form.projects || []; form.projects.push({ name:"" }); renderModal(); };
+    root.querySelectorAll(".pj-remove").forEach(function(b){ b.onclick = function(){
+      syncForm(root); form.projects.splice(parseInt(b.dataset.idx,10),1); renderModal(); }; });
+    root.querySelectorAll(".pj-sent").forEach(function(b){ b.onclick = function(){
+      syncForm(root); var p = form.projects[parseInt(b.dataset.idx,10)]; if(p.sent) delete p.sent; else p.sent = true; renderModal(); }; });
+    /* update the "last session" hint in place (no redraw, so a following tap isn't lost) */
+    root.querySelectorAll(".pj-name").forEach(function(inp){ inp.addEventListener("change", function(){
+      var row = inp.closest(".proj-row"); if(!row) return;
+      var kind = form.type==="Kilter" ? "board" : "gym";
+      var board = kind==="board" ? (form.board || (form.id ? "Kilter" : lastBoard())) : null;
+      var h = inp.value.trim() ? projectHistory(kind, inp.value, board).filter(function(x){ return x.s.id!==form.id; }) : [];
+      var last = h[h.length-1];
+      var hint = row.querySelector(".pj-hint");
+      if(!hint) return;
+      hint.textContent = last ? ("Last: "+(kind==="board" ? (last.p.moves!=null?last.p.moves+" moves":"no moves logged") : (last.p.progress||"no note"))+
+        (last.p.sent?", sent":"")+" ("+fmtDate(last.s.date).replace(/, \d{4}$/,"")+", "+h.length+" session"+(h.length===1?"":"s")+")") : (inp.value.trim()?"New project":"");
+    }); });
+    root.querySelectorAll(".pj-file").forEach(function(inp){ inp.onchange = function(){
+      var f = inp.files && inp.files[0]; if(!f) return;
+      var idx = parseInt(inp.dataset.idx,10);
+      syncForm(root);
+      toast("Saving photo\u2026");
+      processPhoto(f).then(function(blob){
+        var id = "p"+Date.now()+"-"+Math.random().toString(36).slice(2,7);
+        return putPhoto(id, blob).then(function(){
+          form.projects[idx].photo = id; uploadPhoto(id, blob); renderModal(); toast("Photo added");
+        });
+      }).catch(function(){ toast("Couldn\u2019t read that photo"); });
+    }; });
     [["f-board","board"],["f-intent","intent"]].forEach(function(pair){
       var seg = root.querySelector("#"+pair[0]);
       if(!seg) return;
@@ -1920,6 +2140,11 @@
     if(!form.date){ toast("Pick a date"); return; }
     if(form.type==="Hangboard" && (form.weight==null || isNaN(form.weight))){ toast("Enter the working weight"); return; }
     if(form.type==="Kilter" && !form.id && !form.board) form.board = lastBoard();
+    if(form.projects){
+      form.projects = form.projects.filter(function(p){ return p.name && p.name.trim(); }).map(function(p){ p.name = p.name.trim(); return p; });
+      if(!form.projects.length) delete form.projects;
+      delete form.project; delete form.progress;
+    }
     if(form.type==="Test"){
       if(form.fingerOk===false){ form.maxHang = null; form.rep60 = null; }
       if((form.maxHang!=null || form.pull2rm!=null) && !(form.bodyweight>0)){ toast("Enter bodyweight to get % of bodyweight"); return; }
@@ -2205,9 +2430,10 @@
         '<div class="stat"><div class="s-lbl">Hardest grade sent</div><div class="s-val">'+(hardest!=null?"V"+hardest:"\u2014")+'</div></div>'+
       '</div>'+
       pyramidHtml(ks, TYPES.Kilter.color);
+    html += projectsProgressHtml("board", boardFilter);
     var movesRows = all.filter(function(s){ return boardOf(s)===boardFilter && s.moves!=null; }).sort(function(a,b){ return a.date<b.date?-1:1; });
     if(movesRows.length){
-      html += '<div class="chart-card"><div class="chart-title">Moves completed on projects</div>'+
+      html += '<div class="chart-card"><div class="chart-title">Moves completed (older session totals)</div>'+
         '<div class="chart-sub">'+movesRows.slice(-6).map(function(s){ return fmtDate(s.date).replace(/, \d{4}$/,"")+": "+s.moves; }).join(" \u00b7 ")+'</div></div>';
     }
     html = (used.length>1 ? '<div class="subtabs" id="board-filter">'+used.map(function(b){
@@ -2267,6 +2493,46 @@
       '<div class="chart-sub">Total logged, all time</div><div class="pyr">'+rowsHtml+'</div></div>';
   }
 
+  function projectsProgressHtml(kind, board){
+    var names = knownProjects(kind, board);
+    if(!names.length) return '<div class="chart-card"><div class="chart-title">Projects</div><div class="chart-sub">Log projects by name on your '+
+      (kind==="board"?"board":"gym")+' sessions to see each one\u2019s progress here.</div></div>';
+    var rows = names.map(function(n){
+      var h = projectHistory(kind, n.name, board);
+      var sentAt = null; h.forEach(function(x){ if(x.p.sent && !sentAt) sentAt = x.s.date; });
+      var first = h[0], lastE = h[h.length-1];
+      var body = "";
+      if(kind==="board"){
+        var mv = h.filter(function(x){ return x.p.moves!=null; });
+        var max = Math.max.apply(null, mv.map(function(x){ return x.p.moves; }).concat([1]));
+        body = mv.length ? '<div class="pj-spark">'+mv.slice(-10).map(function(x){
+            return '<span title="'+fmtDate(x.s.date)+': '+x.p.moves+' moves" style="height:'+Math.max(8, Math.round(x.p.moves/max*100))+'%"></span>'; }).join("")+'</div>'+
+          '<div class="h-detail" style="margin-top:4px">'+mv.slice(-6).map(function(x){ return x.p.moves; }).join(" \u2192 ")+' moves'+(mv.length>6?" (last 6)":"")+'</div>'
+          : '<div class="h-detail">No moves logged yet</div>';
+      } else {
+        var ph = latestPhotoFor(n.name);
+        var notes = h.filter(function(x){ return x.p.progress; });
+        body = '<div class="pj-gym">'+(ph?'<img class="pj-thumb lg" data-photo="'+esc(ph)+'" alt="'+esc(n.name)+'">':'')+
+          '<div class="h-detail" style="margin:0">'+(notes.length?notes.slice(-3).map(function(x){ return fmtDate(x.s.date).replace(/, \d{4}$/,"")+": "+esc(x.p.progress); }).join("<br>"):"No notes yet")+
+          (lastE && lastE.s.gym ? '<br>'+esc(lastE.s.gym) : '')+'</div></div>';
+      }
+      return '<div class="h-item"><div class="h-top"><span class="h-type">'+esc(n.name)+'</span>'+
+        '<span class="wk-status '+(sentAt?"st-done":"st-planned")+'">'+(sentAt?"Sent "+fmtDate(sentAt).replace(/, \d{4}$/,""):"Active")+'</span></div>'+
+        '<div class="hint" style="margin:2px 0 6px">'+h.length+' session'+(h.length===1?"":"s")+' \u00b7 since '+fmtDate(first.s.date)+'</div>'+body+'</div>';
+    }).join("");
+    return '<div class="sec-head" style="margin-top:6px"><span class="sec-title">Projects</span><span class="sec-note">'+names.filter(function(n){ return !n.sent; }).length+' active</span></div>'+rows;
+  }
+
+  document.addEventListener("click", function(e){
+    var t = e.target;
+    if(t && t.classList && t.classList.contains("pj-thumb") && t.src){
+      var o = document.createElement("div"); o.className = "photo-zoom";
+      o.innerHTML = '<img src="'+t.src+'" alt="project photo">';
+      o.onclick = function(){ o.remove(); };
+      document.body.appendChild(o);
+    }
+  });
+
   function renderCommercialProgress(el, tick, grid){
     var cs = sessions.filter(function(s){ return s.type==="Commercial" && s.bandCounts; });
     cs.sort(function(a,b){ return a.date<b.date?-1:1; });
@@ -2289,7 +2555,9 @@
     } else {
       html += '<div class="empty">Log at least 2 commercial gym sessions to see your progression chart.</div>';
     }
+    html += projectsProgressHtml("gym", null);
     el.innerHTML = html;
+    hydratePhotos(el);
     if(rows.length>=2 && window.Chart){
       var bandColors = ["#A9C9A5","#6E9A6A","#346538"];
       charts.comm = new Chart(document.getElementById("commChart"),{

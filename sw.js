@@ -1,4 +1,4 @@
-var CACHE = "climbing-log-v5";
+var CACHE = "climbing-log-v6";
 var ASSETS = [
   "./climbing-tracker.html",
   "./manifest.json",
@@ -22,6 +22,8 @@ self.addEventListener("activate", function(e){
 
 self.addEventListener("fetch", function(e){
   if(e.request.method!=="GET") return;
+  /* only cache the app's own files: GitHub API calls (sync, photos) must always hit the network */
+  if(new URL(e.request.url).origin !== self.location.origin) return;
   e.respondWith(
     caches.match(e.request).then(function(cached){
       var network = fetch(e.request).then(function(res){
