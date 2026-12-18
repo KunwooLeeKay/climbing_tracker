@@ -342,6 +342,23 @@
   .fab svg path { stroke: var(--cta-ink); }
   .fab svg { width: 22px; height: 22px; display: block; }
 
+  /* ---- Workout timer ---- */
+  .tm-presets { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; }
+  .tm-face { text-align: center; padding: 22px 10px 18px; border-radius: var(--r-md, 14px); background: var(--bg); margin-bottom: 14px; }
+  .tm-face.work { background: var(--cta); color: var(--cta-ink); }
+  .tm-face.work .tm-sub, .tm-face.work .tm-phase { color: var(--cta-ink); opacity: .85; }
+  .tm-phase { font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: .12em; color: var(--muted); }
+  .tm-clock { font-family: var(--mono); font-size: 76px; font-weight: 700; letter-spacing: -0.03em; line-height: 1.05; margin: 6px 0 4px; }
+  .tm-sub { font-size: 13px; color: var(--muted); font-weight: 600; }
+  .tm-bar { height: 4px; border-radius: 999px; background: var(--line); margin-top: 14px; overflow: hidden; }
+  .tm-face.work .tm-bar { background: rgba(127,127,127,.35); }
+  .tm-bar span { display: block; height: 100%; background: currentColor; width: 0; }
+  .tm-cfg { display: flex; gap: 8px; margin-bottom: 12px; }
+  .tm-cfg .field { flex: 1; margin-bottom: 0; }
+  .tm-btns { display: flex; gap: 8px; }
+  .tm-btns button { flex: 1; margin-top: 0; }
+  .td-timer { font-size: 11px; font-weight: 600; padding: 5px 10px; border-radius: var(--r-sm); border: 1px solid var(--line); background: transparent; color: var(--muted); cursor: pointer; font-family: inherit; }
+
   /* ---- Modal sheet ---- */
   .modal-overlay {
     position: fixed; inset: 0; background: rgba(23,24,26,.4); backdrop-filter: blur(2px); z-index: 50;
@@ -1146,7 +1163,7 @@
     var today = todayStr(), p = planFor(today), st = dayStatus(today);
     var t = testThisMonth();
     var html = '<div class="sec"><div class="sec-head"><span class="sec-title">Today · '+DOW_SHORT[dowOf(today)]+'</span>'+
-      '</div>';
+      '<button type="button" class="td-timer" data-timer="">Timer</button></div>';
     html += '<div class="today-card'+(p.kind==="rest"?" rest":"")+'">';
     html += '<div class="mc-focus">'+esc(p.title)+'</div><div class="mc-why">'+esc(p.note)+'</div>';
     if(p.kind==="rest"){
@@ -1161,6 +1178,7 @@
           '<span class="td-name">'+esc(it.label)+(it.optional?' <span class="td-opt">optional</span>':'')+'</span>'+
           (done ? '<span class="wk-status ok">Logged</span>'
                 : '<button type="button" class="td-log" data-log-type="'+it.type+'">Log</button>')+
+          (TIMER_FOR_GUIDE[it.guide] ? '<button type="button" class="td-timer" data-timer="'+TIMER_FOR_GUIDE[it.guide]+'">Timer</button>' : '')+
           '<button type="button" class="td-how" data-guide="'+it.guide+'">How</button></div>';
       }).join("")+'</div>';
       html += '<details class="explain" style="margin-top:10px"><summary>Session steps</summary><div><ol>'+
@@ -1191,6 +1209,10 @@
     var logs = el.querySelectorAll("button[data-log-type]");
     for(var i=0;i<logs.length;i++){
       logs[i].onclick = (function(b){ return function(){ openModal({ date:todayStr(), type:b.dataset.logType }); }; })(logs[i]);
+    }
+    var tms = el.querySelectorAll("button[data-timer]");
+    for(var ti=0; ti<tms.length; ti++){
+      tms[ti].onclick = (function(b){ return function(){ openTimer(b.dataset.timer); }; })(tms[ti]);
     }
     var hows = el.querySelectorAll(".td-how[data-guide], .wk-link[data-guide]");
     for(var j=0;j<hows.length;j++){
@@ -3085,6 +3107,214 @@
         saveData(); renderHome();
       }; })(dels[d]);
     }
+  }
+
+  /* ---------------- Workout timer ----------------
+     Interval timer (get ready -> work -> rest, repeated) and plain countdowns.
+     Runs off the clock (Date.now), so a throttled or backgrounded phone still
+     shows the right time when you look again. Beeps on the last 3 s of every
+     phase and on each change; keeps the screen awake where supported. */
+  var TIMER_FOR_GUIDE = { maxhang:"maxhang", board:"project", project:"project", strength:"rest", testday:"repeaters" };
+  function timerPresets(){
+    var lh = lastOfType("Hangboard", function(s){ return s.sets!=null; });
+    var ls = lastOfType("SubMax");
+    return {
+      maxhang:   { label:"Max hangs", kind:"int", prep:10, work:7, rest:180, sets:(lh&&lh.sets)||6, log:"Hangboard",
+                   note:"7 s at 8\u20139/10, stop with about a second left. 2\u20133 min rest." },
+      repeaters: { label:"60% repeaters", kind:"int", prep:10, work:7, rest:3, sets:0,
+                   note:"Test: 7 on / 3 off until you can\u2019t hold the 7 s. Tap Stop when you come off; it adds up your hang time." },
+      submax:    { label:"Sub-max", kind:"int", prep:10, work:(ls&&ls.secPerRep)||10, rest:60, sets:(ls&&ls.reps)||6, log:"SubMax",
+                   note:"Feet on the ground, submaximal, never to failure." },
+      project:   { label:"Project 20 min", kind:"cd", minutes:20, note:"One project, focused. Rest well between attempts." },
+      rest:      { label:"Rest", kind:"cd", minutes:3, note:"Rest between strength sets. Tap Start again for the next one." }
+    };
+  }
+  var TM = null;
+  function openTimer(key){
+    var P = timerPresets();
+    if(!key || !P[key]) key = (TM && TM.key) || "maxhang";
+    var pr = P[key];
+    stopTimer();
+    TM = { key:key, kind:pr.kind, label:pr.label, note:pr.note, log:pr.log,
+           prep:pr.prep||0, work:pr.work||0, rest:pr.rest||0, sets:pr.sets||0, minutes:pr.minutes||0,
+           phase:"idle", set:0, endsAt:0, left:0, total:0, running:false, hung:0, lastBeep:null, iv:null };
+    renderTimer();
+  }
+  function tmCfgHtml(){
+    function sel(id, from, to, step, cur, unit){
+      var h = '<select id="'+id+'" class="num-select">';
+      for(var v=from; v<=to; v+=step) h += '<option value="'+v+'"'+(v===cur?" selected":"")+'>'+(v===0&&id==="tm-sets"?"until stop":v+(unit||""))+'</option>';
+      return h+'</select>';
+    }
+    if(TM.kind==="cd"){
+      return '<div class="tm-cfg"><div class="field"><label class="lbl">Minutes</label>'+sel("tm-min",1,30,1,TM.minutes)+'</div></div>';
+    }
+    return '<div class="tm-cfg">'+
+      '<div class="field"><label class="lbl">Work (s)</label>'+sel("tm-work",3,30,1,TM.work)+'</div>'+
+      '<div class="field"><label class="lbl">Rest (s)</label>'+sel("tm-rest",TM.key==="repeaters"?1:30,TM.key==="repeaters"?10:300,TM.key==="repeaters"?1:15,TM.rest)+'</div>'+
+      '<div class="field"><label class="lbl">Sets</label>'+sel("tm-sets",0,12,1,TM.sets)+'</div></div>';
+  }
+  function renderTimer(){
+    var root = document.getElementById("modal-root"), P = timerPresets();
+    var chips = Object.keys(P).map(function(k){
+      return '<button type="button" data-tk="'+k+'" class="'+(k===TM.key?"sel":"")+'">'+P[k].label+'</button>';
+    }).join("");
+    root.innerHTML =
+      '<div class="modal-overlay" id="timer-overlay"><div class="modal-sheet">'+
+        '<div class="sheet-handle"></div>'+
+        '<div class="modal-head"><h2>Timer</h2><button class="modal-close" id="timer-close" aria-label="Close">&times;</button></div>'+
+        '<div class="seg tm-presets" id="tm-presets">'+chips+'</div>'+
+        '<div class="tm-face" id="tm-face"><div class="tm-phase" id="tm-phase"></div><div class="tm-clock" id="tm-clock"></div>'+
+          '<div class="tm-sub" id="tm-sub"></div><div class="tm-bar"><span id="tm-bar"></span></div></div>'+
+        '<div id="tm-cfg-wrap">'+tmCfgHtml()+'</div>'+
+        '<div class="hint" style="margin:-2px 0 12px">'+esc(TM.note)+'</div>'+
+        '<div class="tm-btns" id="tm-btns"></div>'+
+        '<div class="hint" style="margin-top:10px">Beeps need the ringer on. Keep this screen open; the clock stays right if the phone locks, but it can\u2019t beep then.</div>'+
+      '</div></div>';
+    document.getElementById("timer-close").onclick = function(){ stopTimer(); TM = null; closeModal(); };
+    document.getElementById("timer-overlay").onclick = function(e){ if(e.target.id==="timer-overlay"){ stopTimer(); TM = null; closeModal(); } };
+    var cb = root.querySelectorAll("#tm-presets button");
+    for(var i=0;i<cb.length;i++) cb[i].onclick = (function(b){ return function(){ openTimer(b.dataset.tk); }; })(cb[i]);
+    ["tm-work","tm-rest","tm-sets","tm-min"].forEach(function(id){
+      var e = document.getElementById(id); if(!e) return;
+      e.onchange = function(){
+        var v = parseInt(e.value,10);
+        if(id==="tm-work") TM.work = v; else if(id==="tm-rest") TM.rest = v; else if(id==="tm-sets") TM.sets = v; else TM.minutes = v;
+        if(TM.phase==="idle" || TM.phase==="done") paintTimer();
+      };
+    });
+    paintTimer();
+  }
+  function tmBtns(){
+    var el = document.getElementById("tm-btns"); if(!el) return;
+    var h;
+    if(TM.phase==="idle") h = '<button type="button" class="btn-primary" id="tm-go">Start</button>';
+    else if(TM.phase==="done"){
+      h = '<button type="button" class="btn-primary" id="tm-again">Start again</button>';
+      if(TM.log && TM.set>0) h += '<button type="button" class="btn-primary" id="tm-log">Log it</button>';
+    } else {
+      h = '<button type="button" class="btn-primary" id="tm-pause">'+(TM.running?"Pause":"Resume")+'</button>';
+      if(TM.kind==="int") h += '<button type="button" class="btn-danger" id="tm-skip">'+(TM.key==="repeaters"?"Stop":"Skip")+'</button>';
+      h += '<button type="button" class="btn-danger" id="tm-reset">Reset</button>';
+    }
+    el.innerHTML = h;
+    var go = document.getElementById("tm-go"), again = document.getElementById("tm-again");
+    if(go) go.onclick = startTimer;
+    if(again) again.onclick = function(){ TM.phase = "idle"; startTimer(); };
+    var pa = document.getElementById("tm-pause");
+    if(pa) pa.onclick = function(){
+      if(TM.running){ TM.left = Math.max(0, TM.endsAt-Date.now()); TM.running = false; }
+      else { TM.endsAt = Date.now()+TM.left; TM.running = true; }
+      tmBtns(); paintTimer();
+    };
+    var sk = document.getElementById("tm-skip");
+    if(sk) sk.onclick = function(){
+      if(TM.key==="repeaters"){
+        if(TM.phase==="work") TM.hung += TM.work - Math.max(0, (TM.endsAt-Date.now())/1000);
+        finishTimer();
+      } else nextPhase(true);
+    };
+    var rs = document.getElementById("tm-reset");
+    if(rs) rs.onclick = function(){ stopTimer(); TM.phase = "idle"; TM.set = 0; TM.hung = 0; renderTimer(); };
+    var lg = document.getElementById("tm-log");
+    if(lg) lg.onclick = function(){
+      var t = { type:TM.log, date:todayStr() };
+      stopTimer(); var done = TM.set, work = TM.work; TM = null;
+      openModal(t);
+      if(form.type==="Hangboard"){ form.sets = done; form.secPerRep = work; }
+      if(form.type==="SubMax"){ form.reps = done; form.secPerRep = work; }
+      renderModal();
+    };
+  }
+  var tmAudio = null;
+  function beep(freq, ms){
+    try {
+      if(!tmAudio) return;
+      var o = tmAudio.createOscillator(), g = tmAudio.createGain(), t = tmAudio.currentTime;
+      o.frequency.value = freq; o.type = "sine";
+      g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.5, t+0.01);
+      g.gain.exponentialRampToValueAtTime(0.0001, t+ms/1000);
+      o.connect(g); g.connect(tmAudio.destination); o.start(t); o.stop(t+ms/1000+0.02);
+    } catch(e){}
+    try { if(navigator.vibrate) navigator.vibrate(ms>200?300:60); } catch(e){}
+  }
+  var tmWake = null;
+  function startTimer(){
+    try {
+      if(!tmAudio){ var AC = window.AudioContext || window.webkitAudioContext; if(AC) tmAudio = new AC(); }
+      if(tmAudio && tmAudio.state==="suspended") tmAudio.resume();
+      beep(1, 10);   /* unlocks audio on iOS inside the tap */
+    } catch(e){}
+    try { if(navigator.wakeLock) navigator.wakeLock.request("screen").then(function(w){ tmWake = w; }).catch(function(){}); } catch(e){}
+    TM.set = 0; TM.hung = 0;
+    if(TM.kind==="cd") setPhase("work", TM.minutes*60);
+    else if(TM.prep>0) setPhase("prep", TM.prep);
+    else { TM.set = 1; setPhase("work", TM.work); }
+    TM.running = true;
+    if(TM.iv) clearInterval(TM.iv);
+    TM.iv = setInterval(tickTimer, 100);
+    tmBtns(); paintTimer();
+  }
+  function setPhase(ph, secs){
+    TM.phase = ph; TM.total = secs; TM.endsAt = Date.now()+secs*1000; TM.left = secs*1000; TM.lastBeep = null;
+  }
+  function nextPhase(skipped){
+    if(TM.kind==="cd"){ finishTimer(); return; }
+    if(TM.phase==="work"){
+      if(!skipped) TM.hung += TM.work;
+      if(TM.sets>0 && TM.set>=TM.sets){ finishTimer(); return; }
+      setPhase("rest", TM.rest); beep(440, 400);
+    } else {
+      TM.set++; setPhase("work", TM.work); beep(1046, 400);
+    }
+    paintTimer();
+  }
+  function finishTimer(){
+    if(TM.iv){ clearInterval(TM.iv); TM.iv = null; }
+    TM.phase = "done"; TM.running = false; beep(880, 700);
+    try { if(tmWake){ tmWake.release(); tmWake = null; } } catch(e){}
+    tmBtns(); paintTimer();
+  }
+  function stopTimer(){
+    if(TM && TM.iv){ clearInterval(TM.iv); TM.iv = null; }
+    try { if(tmWake){ tmWake.release(); tmWake = null; } } catch(e){}
+  }
+  function tickTimer(){
+    if(!TM || !document.getElementById("tm-face")){ stopTimer(); return; }
+    if(!TM.running) return;
+    var left = (TM.endsAt-Date.now())/1000;
+    if(left<=0){ nextPhase(false); return; }
+    var whole = Math.ceil(left);
+    if(whole<=3 && whole!==TM.lastBeep && TM.total>3){ TM.lastBeep = whole; beep(660, 120); }
+    paintTimer();
+  }
+  function fmtClock(sec){
+    sec = Math.max(0, Math.ceil(sec));
+    var m = Math.floor(sec/60), s2 = sec%60;
+    return m>0 ? m+":"+pad2(s2) : String(s2);
+  }
+  function paintTimer(){
+    var face = document.getElementById("tm-face"); if(!face) return;
+    var ph = TM.phase, left = TM.running ? (TM.endsAt-Date.now())/1000 : TM.left/1000;
+    var names = { idle:"Ready", prep:"Get ready", work:(TM.kind==="cd"?"Go":"Hang"), rest:"Rest", done:"Done" };
+    face.className = "tm-face"+(ph==="work"?" work":"");
+    document.getElementById("tm-phase").textContent = names[ph] + (TM.running||ph==="idle"||ph==="done" ? "" : " \u00b7 paused");
+    var clock, sub = "";
+    if(ph==="idle"){
+      clock = TM.kind==="cd" ? fmtClock(TM.minutes*60) : fmtClock(TM.work);
+      sub = TM.kind==="cd" ? TM.label : (TM.sets ? TM.sets+" sets \u00b7 "+TM.work+" s on, "+fmtClock(TM.rest)+(TM.rest>=60?"":" s")+" rest" : TM.work+" on / "+TM.rest+" off until you stop");
+    } else if(ph==="done"){
+      clock = TM.key==="repeaters" ? fmtClock(Math.round(TM.hung)) : "\u2713";
+      sub = TM.key==="repeaters" ? "total hang time (s): log it in the monthly test" : (TM.kind==="cd" ? "Time\u2019s up" : TM.set+" set"+(TM.set===1?"":"s")+" done");
+    } else {
+      clock = fmtClock(left);
+      if(TM.kind==="int") sub = TM.sets ? "Set "+Math.max(TM.set,1)+" of "+TM.sets : "Rep "+Math.max(TM.set,1)+" \u00b7 "+Math.round(TM.hung)+" s hung";
+    }
+    document.getElementById("tm-clock").textContent = clock;
+    document.getElementById("tm-sub").textContent = sub;
+    var frac = (ph==="idle"||ph==="done"||!TM.total) ? 0 : 1 - Math.max(0,left)/TM.total;
+    document.getElementById("tm-bar").style.width = (frac*100).toFixed(1)+"%";
+    if(ph==="idle" || ph==="done") tmBtns();
   }
 
   /* ---------------- Settings sheet ---------------- */
