@@ -660,6 +660,7 @@
     if(changed) saveData();
   }
   function saveData(){
+    markUnsynced();
     try { localStorage.setItem(KEY, JSON.stringify(sessions)); }
     catch(e){ toast("Could not save \u2014 storage blocked"); }
     pushToGitHub();
@@ -669,6 +670,27 @@
   /* ---------------- localStorage is the instant-load / offline cache)         ---------------- */
   var SYNC_KEY = "climbing-tracker-sync-cfg";
   var SYNC_PATH = "sessions.json";
+  /* Local changes not yet confirmed on GitHub. While this is set, a pull MERGES
+     GitHub into the local list instead of replacing it, so a log saved just
+     before the app was closed (push never finished) can't be wiped out. */
+  var UNSYNCED_KEY = "climbing-tracker-unsynced";
+  var DELETED_KEY = "climbing-tracker-deleted";
+  function markUnsynced(){ try { localStorage.setItem(UNSYNCED_KEY, String(Date.now())); } catch(e){} }
+  function unsyncedRev(){ try { return localStorage.getItem(UNSYNCED_KEY); } catch(e){ return null; } }
+  function deletedIds(){ try { return JSON.parse(localStorage.getItem(DELETED_KEY)||"[]"); } catch(e){ return []; } }
+  function markDeleted(id){
+    var d = deletedIds(); d.push(String(id));
+    try { localStorage.setItem(DELETED_KEY, JSON.stringify(d)); } catch(e){}
+  }
+  function markSynced(rev){
+    try {
+      if(localStorage.getItem(UNSYNCED_KEY)===rev){
+        localStorage.removeItem(UNSYNCED_KEY);
+        localStorage.removeItem(DELETED_KEY);
+      }
+    } catch(e){}
+  }
+  var pushing = false, pushAgain = false;
 
   function loadSyncCfg(){
     try { var raw = localStorage.getItem(SYNC_KEY); return raw ? JSON.parse(raw) : {}; }
@@ -705,7 +727,7 @@
     var cfg = loadSyncCfg();
     if(!cfg.repo || !cfg.token){ if(opts.onDone) opts.onDone(false); return; }
     setSyncStatus("Checking GitHub\u2026");
-    fetch(ghUrl(cfg), { headers: ghHeaders(cfg) }).then(function(res){
+    fetch(ghUrl(cfg), { headers: ghHeaders(cfg), cache: "no-store" }).then(function(res){
       if(res.status===404) return { notFound:true };
       if(!res.ok) throw new Error("pull failed ("+res.status+")");
       return res.json();
@@ -720,10 +742,24 @@
       cfg.lastSyncedAt = new Date().toISOString();
       saveSyncCfg(cfg);
       var remote = JSON.parse(b64DecodeUnicode(json.content));
-      var changed = JSON.stringify(remote) !== JSON.stringify(sessions);
-      sessions = remote;
-      try { localStorage.setItem(KEY, JSON.stringify(sessions)); } catch(e){}
-      setSyncStatus("Synced from GitHub \u2014 "+new Date().toLocaleTimeString());
+      var before = JSON.stringify(sessions);
+      if(unsyncedRev() || pushing){
+        /* keep every local change; add only what another device added */
+        var have = {}, gone = {};
+        sessions.forEach(function(x){ have[String(x.id)] = 1; });
+        deletedIds().forEach(function(id){ gone[id] = 1; });
+        remote.forEach(function(r){
+          var k = String(r.id);
+          if(!have[k] && !gone[k]) sessions.push(r);
+        });
+        try { localStorage.setItem(KEY, JSON.stringify(sessions)); } catch(e){}
+        pushToGitHub();
+      } else {
+        sessions = remote;
+        try { localStorage.setItem(KEY, JSON.stringify(sessions)); } catch(e){}
+        setSyncStatus("Synced from GitHub \u2014 "+new Date().toLocaleTimeString());
+      }
+      var changed = JSON.stringify(sessions) !== before;
       if(opts.onDone) opts.onDone(changed);
     }).catch(function(err){
       setSyncStatus("Offline \u2014 using local copy");
@@ -731,26 +767,42 @@
     });
   }
 
-  /* Push the current local session list up to GitHub. Retries once on a
-     conflicting concurrent edit (409) by re-reading the latest sha. */
-  function pushToGitHub(isRetry){
+  /* Push the current local session list up to GitHub. Pushes never overlap:
+     a save during a push queues one more push. A 409 (stale sha) re-reads the
+     latest sha and tries once more. */
+  function pushToGitHub(){
     var cfg = loadSyncCfg();
     if(!cfg.repo || !cfg.token) return;
-    var body = {
-      message: "Update session log \u2014 "+new Date().toISOString(),
-      content: b64EncodeUnicode(JSON.stringify(sessions, null, 2))
-    };
-    if(cfg.lastSha) body.sha = cfg.lastSha;
+    if(pushing){ pushAgain = true; return; }
+    pushing = true;
+    var rev = unsyncedRev();
     setSyncStatus("Backing up\u2026");
-    fetch(ghUrl(cfg), {
+    doPush(cfg, false).then(function(){
+      markSynced(rev);
+      setSyncStatus("Backed up "+new Date().toLocaleTimeString());
+    }).catch(function(err){
+      setSyncStatus("Backup failed \u2014 "+err.message+" (saved on this phone, will retry)");
+    }).then(function(){
+      pushing = false;
+      if(pushAgain){ pushAgain = false; pushToGitHub(); }
+    });
+  }
+  function doPush(cfg, isRetry){
+    var payload = JSON.stringify({
+      message: "Update session log \u2014 "+new Date().toISOString(),
+      content: b64EncodeUnicode(JSON.stringify(sessions, null, 2)),
+      sha: cfg.lastSha || undefined
+    });
+    return fetch(ghUrl(cfg), {
       method: "PUT",
       headers: Object.assign({ "Content-Type": "application/json" }, ghHeaders(cfg)),
-      body: JSON.stringify(body)
+      body: payload,
+      keepalive: payload.length < 60000   /* lets the upload finish if the app is closed mid-way */
     }).then(function(res){
       if(res.status===409 && !isRetry){
-        return fetch(ghUrl(cfg), { headers: ghHeaders(cfg) }).then(function(r2){ return r2.json(); }).then(function(j2){
+        return fetch(ghUrl(cfg), { headers: ghHeaders(cfg), cache: "no-store" }).then(function(r2){ return r2.json(); }).then(function(j2){
           cfg.lastSha = j2.sha; saveSyncCfg(cfg);
-          return pushToGitHub(true);
+          return doPush(cfg, true);
         });
       }
       if(!res.ok) return res.json().catch(function(){return{};}).then(function(j){ throw new Error(j.message||("push failed ("+res.status+")")); });
@@ -758,10 +810,7 @@
         cfg.lastSha = j.content.sha;
         cfg.lastSyncedAt = new Date().toISOString();
         saveSyncCfg(cfg);
-        setSyncStatus("Backed up "+new Date().toLocaleTimeString());
       });
-    }).catch(function(err){
-      setSyncStatus("Backup failed \u2014 "+err.message+" (will retry on next save)");
     });
   }
 
@@ -1532,6 +1581,7 @@
     for(var d=0;d<dels.length;d++){
       dels[d].onclick = (function(b){ return function(){
         if(!confirm("Delete this session?")) return;
+        markDeleted(b.dataset.del);
         sessions = sessions.filter(function(x){ return String(x.id)!==b.dataset.del; });
         saveData(); renderCalendar();
       }; })(dels[d]);
@@ -2260,6 +2310,7 @@
     if(delBtn){
       delBtn.onclick = function(){
         if(!confirm("Delete this session?")) return;
+        markDeleted(form.id);
         sessions = sessions.filter(function(x){ return x.id!==form.id; });
         saveData(); closeModal(); refreshCurrentView();
         toast("Session deleted");
@@ -3029,6 +3080,7 @@
     for(var d=0;d<dels.length;d++){
       dels[d].onclick = (function(b){ return function(){
         if(!confirm("Delete this session?")) return;
+        markDeleted(b.dataset.del);
         sessions = sessions.filter(function(x){ return String(x.id)!==b.dataset.del; });
         saveData(); renderHome();
       }; })(dels[d]);
@@ -3138,6 +3190,8 @@
   document.addEventListener("visibilitychange", function(){
     if(document.visibilityState==="visible" && syncConfigured()){
       pullFromGitHub({ onDone: function(changed){ if(changed) refreshCurrentView(); } });
+    } else if(document.visibilityState==="hidden" && syncConfigured() && unsyncedRev()){
+      pushToGitHub();
     }
   });
 
