@@ -651,7 +651,7 @@
     return [key,key,"reps",false];
   }
   function ilvText(v){
-    return (v.sets!=null?v.sets:"?")+" sets \u00d7 "+(v.reps!=null?v.reps:"?")+"/block"+(v.hold!=null?", "+v.hold+"s holds":"")+(v.weight?" @"+v.weight+"kg":"");
+    return (v.sets!=null?v.sets:"?")+" sets \u00d7 "+(v.reps!=null?v.reps:"?")+"/block"+(v.hold!=null?", "+v.hold+"s holds":"");
   }
   function exText(key, e){
     var info = exInfo(key);
@@ -669,7 +669,7 @@
     sessions.forEach(function(s){
       if(s.type==="Board"){ s.type="Kilter"; changed = true; }
       if(s.type==="Weight" && s.pullups && s.pullups.style==="ILV"){
-        s.ilv = { sets:s.pullups.sets, reps:s.pullups.reps, weight:s.pullups.weight, hold:null };
+        s.ilv = { sets:s.pullups.sets, reps:s.pullups.reps, hold:null };
         delete s.pullups;
         s.components = (s.components||[]).filter(function(c){ return c!=="PullUps" && c!=="ILV"; });
         s.components.unshift("ILV");
@@ -2028,14 +2028,12 @@
       }
       if(comps.indexOf("ILV")!==-1){
         var il = form.ilv || {};
-        groups += '<div class="field"><label class="lbl">ILV pull-ups \u2014 sets \u00d7 pull-ups per block @ kg (optional)</label>'+
+        groups += '<div class="field"><label class="lbl">ILV pull-ups \u2014 sets \u00d7 pull-ups per block \u00d7 hold (s)</label>'+
           '<div style="display:flex;gap:8px">'+
           '<input type="number" id="f-il-sets" placeholder="sets" value="'+(il.sets!=null?esc(il.sets):"")+'">'+
           '<input type="number" id="f-il-reps" placeholder="per block" value="'+(il.reps!=null?esc(il.reps):"")+'">'+
-          '<input type="number" id="f-il-weight" placeholder="kg" value="'+(il.weight!=null?esc(il.weight):"")+'">'+
-          '</div><div class="hint">One set: hold at straight arms, pull-ups, hold at 90\u00b0, pull-ups, hold at 120\u00b0.</div></div>'+
-          '<div class="field"><label class="lbl">Each hold (s)</label>'+
-          '<input type="number" id="f-il-hold" placeholder="s" value="'+(il.hold!=null?esc(il.hold):"")+'"></div>';
+          '<input type="number" id="f-il-hold" placeholder="hold s" value="'+(il.hold!=null?esc(il.hold):"")+'">'+
+          '</div><div class="hint">One set: hold at straight arms, pull-ups, hold at 90\u00b0, pull-ups, hold at 120\u00b0.</div></div>';
       }
       if(comps.indexOf("Negatives")!==-1){
         var ng = form.negatives || {};
@@ -2139,7 +2137,6 @@
       var li = lastOfType("Weight", function(s){ return !!s.ilv; });
       if(li && id==="f-il-sets" && li.ilv.sets!=null) return li.ilv.sets;
       if(li && id==="f-il-reps" && li.ilv.reps!=null) return li.ilv.reps;
-      if(li && id==="f-il-weight" && li.ilv.weight!=null) return li.ilv.weight;
       if(id==="f-il-hold") return li && li.ilv.hold!=null ? li.ilv.hold : 5;
       var ln = lastOfType("Weight", function(s){ return !!s.negatives; });
       if(ln && id==="f-ng-sets" && ln.negatives.sets!=null) return ln.negatives.sets;
