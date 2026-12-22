@@ -1,10 +1,18 @@
-var CACHE = "climbing-log-v7";
+var CACHE = "climbing-log-v8";
 var ASSETS = [
   "./climbing-tracker.html",
   "./manifest.json",
   "./icons/icon-192.png",
   "./icons/icon-512.png",
-  "./icons/apple-touch-icon.png"
+  "./icons/apple-touch-icon.png",
+  "./img/core/legtuck.jpg",
+  "./img/core/copen.jpg",
+  "./img/core/backarch.jpg",
+  "./img/core/proneI.jpg",
+  "./img/core/supineI.jpg",
+  "./img/core/hkt.jpg",
+  "./img/core/lsit.jpg",
+  "./img/core/levtuck.jpg"
 ];
 
 self.addEventListener("install", function(e){
