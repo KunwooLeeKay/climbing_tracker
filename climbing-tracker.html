@@ -636,7 +636,7 @@
   });
 
   /* "Regular" is kept only so older logs that used it still display and edit. */
-  var WEIGHT_COMPONENTS = [["PullUps","Weighted pull-ups"],["Negatives","Negative pull-ups"],["Antagonists","Antagonists"],["Core","Core"],["Stretch","Tempo stretching"],["Cardio","Cardio"]];
+  var WEIGHT_COMPONENTS = [["PullUps","Weighted pull-ups"],["ILV","ILV pull-ups"],["Negatives","Negative pull-ups"],["Antagonists","Antagonists"],["Core","Core"],["Stretch","Tempo stretching"],["Cardio","Cardio"]];
   /* [key, name, "reps" or "secs", weighted?] */
   var ANTAG_EX = [["pushup","Push-ups","reps",false],["press","Shoulder press","reps",true],["dips","Dips","reps",true],["extrot","External rotations","reps",true],["revwrist","Reverse wrist curls","reps",true]];
   var CORE_BLOCKS = {
@@ -649,6 +649,9 @@
     var all = ANTAG_EX.concat(CORE_BLOCKS.Floor, CORE_BLOCKS.Rings, CORE_BLOCKS.Bar);
     for(var i=0;i<all.length;i++) if(all[i][0]===key) return all[i];
     return [key,key,"reps",false];
+  }
+  function ilvText(v){
+    return (v.sets!=null?v.sets:"?")+" sets \u00d7 "+(v.reps!=null?v.reps:"?")+"/block"+(v.hold!=null?", "+v.hold+"s holds":"")+(v.weight?" @"+v.weight+"kg":"");
   }
   function exText(key, e){
     var info = exInfo(key);
@@ -665,6 +668,13 @@
     var changed = false;
     sessions.forEach(function(s){
       if(s.type==="Board"){ s.type="Kilter"; changed = true; }
+      if(s.type==="Weight" && s.pullups && s.pullups.style==="ILV"){
+        s.ilv = { sets:s.pullups.sets, reps:s.pullups.reps, weight:s.pullups.weight, hold:null };
+        delete s.pullups;
+        s.components = (s.components||[]).filter(function(c){ return c!=="PullUps" && c!=="ILV"; });
+        s.components.unshift("ILV");
+        changed = true;
+      }
       if(s.type==="Volume"){ s.type="Commercial"; changed = true; }
       if(s.type==="Hangboard" && s.protocol==="Sub-Max Daily"){
         s.type = "SubMax";
@@ -775,6 +785,7 @@
         sessions = remote;
         try { localStorage.setItem(KEY, JSON.stringify(sessions)); } catch(e){}
         setSyncStatus("Synced from GitHub \u2014 "+new Date().toLocaleTimeString());
+        migrateOldTypes();
       }
       var changed = JSON.stringify(sessions) !== before;
       if(opts.onDone) opts.onDone(changed);
@@ -1535,7 +1546,10 @@
       var comps = s.components||[];
       var parts = [];
       if(comps.indexOf("PullUps")!==-1 && s.pullups){
-        parts.push("Pull-ups"+(s.pullups.style==="ILV"?" (ILV)":"")+" "+setsRepsWeight(s.pullups));
+        parts.push("Pull-ups "+setsRepsWeight(s.pullups));
+      }
+      if(comps.indexOf("ILV")!==-1 && s.ilv){
+        parts.push("ILV "+ilvText(s.ilv));
       }
       if(comps.indexOf("Negatives")!==-1 && s.negatives){
         parts.push("Negatives "+setsRepsWeight(s.negatives)+(s.negatives.lower!=null?" ("+s.negatives.lower+"s down)":""));
@@ -1702,6 +1716,11 @@
     }
     if(root.querySelector("#f-rg-sets")||root.querySelector("#f-rg-weight")){
       form.regular = readGroup(root, "rg");
+    }
+    if(root.querySelector("#f-il-sets")){
+      form.ilv = readGroup(root, "il");
+      var ilh = g("f-il-hold");
+      form.ilv.hold = (ilh===undefined||ilh==="")?null:parseInt(ilh,10);
     }
     if(root.querySelector("#f-ng-sets")){
       form.negatives = readGroup(root, "ng");
@@ -2005,12 +2024,18 @@
       var groups = "";
       if(comps.indexOf("PullUps")!==-1){
         var pu = form.pullups || {};
-        groups +=
-          '<div class="field"><label class="lbl">Pull-up type</label><div class="seg" id="f-pu-style">'+
-          '<button type="button" data-v="Regular" class="'+(pu.style!=="ILV"?"sel":"")+'">Regular</button>'+
-          '<button type="button" data-v="ILV" class="'+(pu.style==="ILV"?"sel":"")+'">ILV</button></div>'+
-          '<div class="hint">ILV: 5s arms-straight hold \u2192 N pull-ups \u2192 90\u00b0 hold \u2192 pull-ups \u2192 120\u00b0 hold = 1 set.</div></div>'+
-          setsRepsWeightFields("pu", pu, "Weighted pull-ups");
+        groups += setsRepsWeightFields("pu", pu, "Weighted pull-ups");
+      }
+      if(comps.indexOf("ILV")!==-1){
+        var il = form.ilv || {};
+        groups += '<div class="field"><label class="lbl">ILV pull-ups \u2014 sets \u00d7 pull-ups per block @ kg (optional)</label>'+
+          '<div style="display:flex;gap:8px">'+
+          '<input type="number" id="f-il-sets" placeholder="sets" value="'+(il.sets!=null?esc(il.sets):"")+'">'+
+          '<input type="number" id="f-il-reps" placeholder="per block" value="'+(il.reps!=null?esc(il.reps):"")+'">'+
+          '<input type="number" id="f-il-weight" placeholder="kg" value="'+(il.weight!=null?esc(il.weight):"")+'">'+
+          '</div><div class="hint">One set: hold at straight arms, pull-ups, hold at 90\u00b0, pull-ups, hold at 120\u00b0.</div></div>'+
+          '<div class="field"><label class="lbl">Each hold (s)</label>'+
+          '<input type="number" id="f-il-hold" placeholder="s" value="'+(il.hold!=null?esc(il.hold):"")+'"></div>';
       }
       if(comps.indexOf("Negatives")!==-1){
         var ng = form.negatives || {};
@@ -2083,6 +2108,7 @@
     var R = {
       "f-bw":[40,120,0.5], "f-weight":[-30,60,0.5], "f-maxhang":[-30,60,0.5], "f-pull2rm":[-30,80,0.5],
       "f-pu-weight":[-30,60,0.5], "f-rg-weight":[0,200,2.5], "f-ng-weight":[-30,60,0.5],
+      "f-il-sets":[0,8,1], "f-il-reps":[0,10,1], "f-il-weight":[0,40,0.5], "f-il-hold":[0,15,1],
       "f-ng-sets":[0,8,1], "f-ng-reps":[0,15,1], "f-ng-lower":[0,10,1], "f-st-duration":[0,60,5],
       "f-sets":[0,12,1], "f-pu-sets":[0,12,1], "f-rg-sets":[0,12,1],
       "f-pu-reps":[0,30,1], "f-rg-reps":[0,30,1],
@@ -2110,6 +2136,11 @@
       if(lr && id==="f-rg-sets" && lr.regular.sets!=null) return lr.regular.sets;
       if(lr && id==="f-rg-reps" && lr.regular.reps!=null) return lr.regular.reps;
       if(lr && id==="f-rg-weight") return lr.regular.weight;
+      var li = lastOfType("Weight", function(s){ return !!s.ilv; });
+      if(li && id==="f-il-sets" && li.ilv.sets!=null) return li.ilv.sets;
+      if(li && id==="f-il-reps" && li.ilv.reps!=null) return li.ilv.reps;
+      if(li && id==="f-il-weight" && li.ilv.weight!=null) return li.ilv.weight;
+      if(id==="f-il-hold") return li && li.ilv.hold!=null ? li.ilv.hold : 5;
       var ln = lastOfType("Weight", function(s){ return !!s.negatives; });
       if(ln && id==="f-ng-sets" && ln.negatives.sets!=null) return ln.negatives.sets;
       if(ln && id==="f-ng-reps" && ln.negatives.reps!=null) return ln.negatives.reps;
@@ -2353,6 +2384,9 @@
     if(form.type==="Weight"){
       var wc = form.components||[];
       if(wc.indexOf("Negatives")===-1) delete form.negatives;
+      if(wc.indexOf("ILV")===-1) delete form.ilv;
+      if(wc.indexOf("PullUps")===-1) delete form.pullups;
+      if(form.pullups) delete form.pullups.style;
       if(wc.indexOf("Stretch")===-1) delete form.stretch;
       if(wc.indexOf("Core")===-1) delete form.coreBlock;
       if(form.exercises){
@@ -2798,11 +2832,11 @@
      what you already log, whether or not you're testing anything near a 1RM. */
   function pullupVolume(s){
     var p = s.pullups;
-    return (p && p.sets!=null && p.reps!=null) ? p.sets * p.reps : null;
+    return (p && p.style!=="ILV" && p.sets!=null && p.reps!=null) ? p.sets * p.reps : null;
   }
 
   function renderWeightProgress(el, tick, grid){
-    var ws = sessions.filter(function(s){ return s.type==="Weight" && s.pullups && s.pullups.weight!=null; });
+    var ws = sessions.filter(function(s){ return s.type==="Weight" && s.pullups && s.pullups.style!=="ILV" && s.pullups.weight!=null; });
     ws.sort(function(a,b){ return a.date<b.date?-1:1; });
     var lw = ws.length?ws[ws.length-1]:null;
 
@@ -2834,6 +2868,7 @@
     }
     var lastEx = {}, wsAll = sessions.filter(function(s){ return s.type==="Weight"; }).sort(function(a,b){ return a.date<b.date?-1:1; });
     wsAll.forEach(function(s){
+      if(s.ilv && (s.ilv.sets!=null||s.ilv.reps!=null)) lastEx.__ilv = { date:s.date, txt:"ILV "+ilvText(s.ilv) };
       if(s.negatives && (s.negatives.sets!=null||s.negatives.reps!=null)) lastEx.__neg = { date:s.date, txt:"Negatives "+setsRepsWeight(s.negatives)+(s.negatives.lower!=null?" ("+s.negatives.lower+"s down)":"") };
       Object.keys(s.exercises||{}).forEach(function(k){ lastEx[k] = { date:s.date, txt:exText(k, s.exercises[k]) }; });
     });
@@ -3118,6 +3153,7 @@
   function timerPresets(){
     var lh = lastOfType("Hangboard", function(s){ return s.sets!=null; });
     var ls = lastOfType("SubMax");
+    var li = lastOfType("Weight", function(s){ return !!s.ilv; });
     return {
       maxhang:   { label:"Max hangs", kind:"int", prep:10, work:7, rest:180, sets:(lh&&lh.sets)||6, log:"Hangboard",
                    note:"7 s at 8\u20139/10, stop with about a second left. 2\u20133 min rest." },
@@ -3126,6 +3162,9 @@
       submax:    { label:"Sub-max", kind:"int", prep:10, work:(ls&&ls.secPerRep)||10, rest:60, sets:(ls&&ls.reps)||6, log:"SubMax",
                    note:"Feet on the ground, submaximal, never to failure." },
       project:   { label:"Project 20 min", kind:"cd", minutes:20, note:"One project, focused. Rest well between attempts." },
+      ilv:       { label:"ILV pull-ups", kind:"seq", prep:10, hold:(li&&li.ilv.hold)||5, reps:(li&&li.ilv.reps)||3, pace:3,
+                   sets:(li&&li.ilv.sets)||3, rest:180, log:"ILV",
+                   note:"Hold at straight arms, pull-ups, hold at 90\u00b0, pull-ups, hold at 120\u00b0, then rest. It beeps once per pull-up to pace you, so you never need to let go to tap." },
       rest:      { label:"Rest", kind:"cd", minutes:3, note:"Rest between strength sets. Tap Start again for the next one." }
     };
   }
@@ -3137,6 +3176,7 @@
     stopTimer();
     TM = { key:key, kind:pr.kind, label:pr.label, note:pr.note, log:pr.log,
            prep:pr.prep||0, work:pr.work||0, rest:pr.rest||0, sets:pr.sets||0, minutes:pr.minutes||0,
+           hold:pr.hold||0, reps:pr.reps||0, pace:pr.pace||0, q:null, qi:0, cur:null,
            phase:"idle", set:0, endsAt:0, left:0, total:0, running:false, hung:0, lastBeep:null, iv:null };
     renderTimer();
   }
@@ -3145,6 +3185,18 @@
       var h = '<select id="'+id+'" class="num-select">';
       for(var v=from; v<=to; v+=step) h += '<option value="'+v+'"'+(v===cur?" selected":"")+'>'+(v===0&&id==="tm-sets"?"until stop":v+(unit||""))+'</option>';
       return h+'</select>';
+    }
+    function selV(id, vals, cur){
+      return '<select id="'+id+'" class="num-select">'+vals.map(function(v){ return '<option value="'+v+'"'+(v===cur?" selected":"")+'>'+v+'</option>'; }).join("")+'</select>';
+    }
+    if(TM.kind==="seq"){
+      return '<div class="tm-cfg">'+
+        '<div class="field"><label class="lbl">Hold (s)</label>'+sel("tm-hold",3,10,1,TM.hold)+'</div>'+
+        '<div class="field"><label class="lbl">Pull-ups</label>'+sel("tm-reps",1,10,1,TM.reps)+'</div>'+
+        '<div class="field"><label class="lbl">s / pull-up</label>'+selV("tm-pace",[2,2.5,3,3.5,4,5],TM.pace)+'</div></div>'+
+        '<div class="tm-cfg">'+
+        '<div class="field"><label class="lbl">Sets</label>'+sel("tm-sets",1,8,1,TM.sets)+'</div>'+
+        '<div class="field"><label class="lbl">Rest (s)</label>'+sel("tm-rest",60,300,30,TM.rest)+'</div></div>';
     }
     if(TM.kind==="cd"){
       return '<div class="tm-cfg"><div class="field"><label class="lbl">Minutes</label>'+sel("tm-min",1,30,1,TM.minutes)+'</div></div>';
@@ -3175,11 +3227,12 @@
     document.getElementById("timer-overlay").onclick = function(e){ if(e.target.id==="timer-overlay"){ stopTimer(); TM = null; closeModal(); } };
     var cb = root.querySelectorAll("#tm-presets button");
     for(var i=0;i<cb.length;i++) cb[i].onclick = (function(b){ return function(){ openTimer(b.dataset.tk); }; })(cb[i]);
-    ["tm-work","tm-rest","tm-sets","tm-min"].forEach(function(id){
+    ["tm-work","tm-rest","tm-sets","tm-min","tm-hold","tm-reps","tm-pace"].forEach(function(id){
       var e = document.getElementById(id); if(!e) return;
       e.onchange = function(){
-        var v = parseInt(e.value,10);
-        if(id==="tm-work") TM.work = v; else if(id==="tm-rest") TM.rest = v; else if(id==="tm-sets") TM.sets = v; else TM.minutes = v;
+        var v = parseFloat(e.value);
+        if(id==="tm-work") TM.work = v; else if(id==="tm-rest") TM.rest = v; else if(id==="tm-sets") TM.sets = v;
+        else if(id==="tm-hold") TM.hold = v; else if(id==="tm-reps") TM.reps = v; else if(id==="tm-pace") TM.pace = v; else TM.minutes = v;
         if(TM.phase==="idle" || TM.phase==="done") paintTimer();
       };
     });
@@ -3194,10 +3247,13 @@
       if(TM.log && TM.set>0) h += '<button type="button" class="btn-primary" id="tm-log">Log it</button>';
     } else {
       h = '<button type="button" class="btn-primary" id="tm-pause">'+(TM.running?"Pause":"Resume")+'</button>';
-      if(TM.kind==="int") h += '<button type="button" class="btn-danger" id="tm-skip">'+(TM.key==="repeaters"?"Stop":"Skip")+'</button>';
+      if(TM.kind!=="cd") h += '<button type="button" class="btn-danger" id="tm-skip">'+(TM.key==="repeaters"?"Stop":"Skip")+'</button>';
       h += '<button type="button" class="btn-danger" id="tm-reset">Reset</button>';
     }
     el.innerHTML = h;
+    var busy = TM.phase!=="idle" && TM.phase!=="done";
+    var cfgSel = document.querySelectorAll("#tm-cfg-wrap select");
+    for(var ci=0; ci<cfgSel.length; ci++) cfgSel[ci].disabled = busy;
     var go = document.getElementById("tm-go"), again = document.getElementById("tm-again");
     if(go) go.onclick = startTimer;
     if(again) again.onclick = function(){ TM.phase = "idle"; startTimer(); };
@@ -3218,9 +3274,10 @@
     if(rs) rs.onclick = function(){ stopTimer(); TM.phase = "idle"; TM.set = 0; TM.hung = 0; renderTimer(); };
     var lg = document.getElementById("tm-log");
     if(lg) lg.onclick = function(){
-      var t = { type:TM.log, date:todayStr() };
-      stopTimer(); var done = TM.set, work = TM.work; TM = null;
+      var t = { type:(TM.log==="ILV"?"Weight":TM.log), date:todayStr() };
+      stopTimer(); var done = TM.set, work = TM.work, wasIlv = TM.log==="ILV", ilv = { sets:TM.set, reps:TM.reps, hold:TM.hold }; TM = null;
       openModal(t);
+      if(wasIlv){ form.components = ["ILV"]; form.ilv = ilv; }
       if(form.type==="Hangboard"){ form.sets = done; form.secPerRep = work; }
       if(form.type==="SubMax"){ form.reps = done; form.secPerRep = work; }
       renderModal();
@@ -3247,7 +3304,20 @@
     } catch(e){}
     try { if(navigator.wakeLock) navigator.wakeLock.request("screen").then(function(w){ tmWake = w; }).catch(function(){}); } catch(e){}
     TM.set = 0; TM.hung = 0;
-    if(TM.kind==="cd") setPhase("work", TM.minutes*60);
+    if(TM.kind==="seq"){
+      TM.q = [];
+      if(TM.prep) TM.q.push({ ph:"prep", name:"Get ready", len:TM.prep, set:1 });
+      for(var si=1; si<=TM.sets; si++){
+        TM.q.push({ ph:"work", name:"Hold \u00b7 straight arms", len:TM.hold, set:si });
+        TM.q.push({ ph:"work", name:"Pull-ups \u00d7"+TM.reps, len:TM.reps*TM.pace, reps:TM.reps, pace:TM.pace, set:si });
+        TM.q.push({ ph:"work", name:"Hold \u00b7 90\u00b0", len:TM.hold, set:si });
+        TM.q.push({ ph:"work", name:"Pull-ups \u00d7"+TM.reps, len:TM.reps*TM.pace, reps:TM.reps, pace:TM.pace, set:si });
+        TM.q.push({ ph:"work", name:"Hold \u00b7 120\u00b0", len:TM.hold, set:si, last:true });
+        if(si<TM.sets) TM.q.push({ ph:"rest", name:"Rest", len:TM.rest, set:si+1 });
+      }
+      seqEnter(0);
+    }
+    else if(TM.kind==="cd") setPhase("work", TM.minutes*60);
     else if(TM.prep>0) setPhase("prep", TM.prep);
     else { TM.set = 1; setPhase("work", TM.work); }
     TM.running = true;
@@ -3258,8 +3328,19 @@
   function setPhase(ph, secs){
     TM.phase = ph; TM.total = secs; TM.endsAt = Date.now()+secs*1000; TM.left = secs*1000; TM.lastBeep = null;
   }
+  function seqEnter(i){
+    TM.qi = i; TM.cur = TM.q[i]; TM.lastRep = 0;
+    setPhase(TM.cur.ph, TM.cur.len);
+  }
   function nextPhase(skipped){
     if(TM.kind==="cd"){ finishTimer(); return; }
+    if(TM.kind==="seq"){
+      if(TM.cur.last) TM.set = TM.cur.set;
+      if(TM.qi+1>=TM.q.length){ finishTimer(); return; }
+      seqEnter(TM.qi+1);
+      beep(TM.cur.ph==="rest"?440:1046, 400);
+      paintTimer(); return;
+    }
     if(TM.phase==="work"){
       if(!skipped) TM.hung += TM.work;
       if(TM.sets>0 && TM.set>=TM.sets){ finishTimer(); return; }
@@ -3284,6 +3365,11 @@
     if(!TM.running) return;
     var left = (TM.endsAt-Date.now())/1000;
     if(left<=0){ nextPhase(false); return; }
+    if(TM.kind==="seq" && TM.cur.reps){
+      var rp = Math.min(TM.cur.reps, Math.floor((TM.cur.len-left)/TM.cur.pace)+1);
+      if(rp!==TM.lastRep){ if(TM.lastRep) beep(760, 90); TM.lastRep = rp; }
+      paintTimer(); return;
+    }
     var whole = Math.ceil(left);
     if(whole<=3 && whole!==TM.lastBeep && TM.total>3){ TM.lastBeep = whole; beep(660, 120); }
     paintTimer();
@@ -3298,9 +3384,17 @@
     var ph = TM.phase, left = TM.running ? (TM.endsAt-Date.now())/1000 : TM.left/1000;
     var names = { idle:"Ready", prep:"Get ready", work:(TM.kind==="cd"?"Go":"Hang"), rest:"Rest", done:"Done" };
     face.className = "tm-face"+(ph==="work"?" work":"");
-    document.getElementById("tm-phase").textContent = names[ph] + (TM.running||ph==="idle"||ph==="done" ? "" : " \u00b7 paused");
+    var phName = (TM.kind==="seq" && TM.cur && ph!=="idle" && ph!=="done") ? TM.cur.name : names[ph];
+    document.getElementById("tm-phase").textContent = phName + (TM.running||ph==="idle"||ph==="done" ? "" : " \u00b7 paused");
     var clock, sub = "";
-    if(ph==="idle"){
+    if(TM.kind==="seq" && ph==="idle"){
+      clock = fmtClock(TM.hold);
+      sub = TM.sets+" sets \u00b7 "+TM.reps+" pull-ups per block \u00b7 "+fmtClock(TM.rest)+" rest";
+    } else if(TM.kind==="seq" && ph!=="done"){
+      if(TM.cur.reps){ var rp2 = Math.min(TM.cur.reps, Math.floor((TM.cur.len-Math.max(0,left))/TM.cur.pace)+1); clock = rp2+"/"+TM.cur.reps; }
+      else clock = fmtClock(left);
+      sub = "Set "+TM.cur.set+" of "+TM.sets;
+    } else if(ph==="idle"){
       clock = TM.kind==="cd" ? fmtClock(TM.minutes*60) : fmtClock(TM.work);
       sub = TM.kind==="cd" ? TM.label : (TM.sets ? TM.sets+" sets \u00b7 "+TM.work+" s on, "+fmtClock(TM.rest)+(TM.rest>=60?"":" s")+" rest" : TM.work+" on / "+TM.rest+" off until you stop");
     } else if(ph==="done"){
